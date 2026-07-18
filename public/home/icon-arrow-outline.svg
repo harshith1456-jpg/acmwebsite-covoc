@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 19.2938 21.0598" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="subway:left-arrow" clip-path="url(#clip0_0_49)">
+<path id="Vector" d="M56.5512 11.3402H43.1925L49.1313 4.86186H44.6772L37.2573 12.9608L44.6772 21.0598H49.1313L43.1925 14.5814H56.5512V11.3402Z" fill="var(--fill-0, white)"/>
+</g>
+<defs>
+<clipPath id="clip0_0_49">
+<rect width="19.2938" height="21.0598" fill="white"/>
+</clipPath>
+</defs>
+</svg>
