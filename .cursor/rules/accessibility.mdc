@@ -1,0 +1,44 @@
+---
+description: Accessibility — semantic HTML, labels, alt text, keyboard, focus
+alwaysApply: true
+---
+
+# Accessibility
+
+## Defines
+
+- Semantic HTML
+- Form labels
+- Meaningful alt text
+- Keyboard support and visible focus
+
+Motion preferences: see `animation.mdc`.
+
+## Rules
+
+- Use semantic elements (`button`, `nav`, `main`, `header`, `section`, headings) — not clickable `div`s.
+- Associate every input with a `<label>` (or shadcn `Label` + `htmlFor` / wrapping).
+- Provide `alt` for informative images; use empty `alt=""` only for decorative images.
+- All interactive controls must be reachable and operable via keyboard.
+- Do not remove focus outlines without an equivalent visible focus style.
+- Prefer accessible shadcn/Radix primitives for dialogs, menus, and tabs.
+- Respect `prefers-reduced-motion` for non-essential animation.
+
+## Examples
+
+```tsx
+// ✅ Label + semantic control
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" autoComplete="email" />
+
+// ❌ Placeholder-only field, div as button
+<div onClick={submit}>Submit</div>
+```
+
+## Checklist
+
+- [ ] Semantic HTML
+- [ ] Inputs labeled
+- [ ] Images have correct alt
+- [ ] Keyboard operable
+- [ ] Focus visible

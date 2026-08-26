@@ -1,0 +1,41 @@
+---
+description: Use shadcn/ui for all UI; match Figma exactly; no parallel component systems
+alwaysApply: true
+---
+
+# UI Components (shadcn/ui + Figma)
+
+## Required
+-in this **project** i am using the **same** design that was used in the figma by connecting via **mcp server**. 
+- **always refer to the figma design that was attached and if you didn't get the figma design query the user to attach or ask the user to give reference of the figma desgin**
+- Use **shadcn/ui** for all user-facing UI. Prefer composing primitives from `src/components/ui/` over bespoke visual components.
+- Do **not** add a custom presentational component when an equivalent shadcn/ui component already exists.
+- Before adding reusable UI, check the inventory in `src/components/ui/` (and install via shadcn if missing).
+- If an interaction is not covered, build the **smallest** wrapper around shadcn/ui primitives — never a parallel component system.
+- Keep styling consistent with existing Tailwind + shadcn patterns (`cn()`, variants, tokens).
+## Figma fidelity
+
+When a Figma design is referenced or provided:
+
+- Replicate it exactly. Do **not** change typography, design, margin, padding, spacing, or color palette.
+- Prefer design tokens / CSS variables from the design when available; do not invent alternate spacing or colors.
+
+## Practical expectation
+
+Buttons, inputs, dialogs, cards, dropdowns, alerts, tabs, forms, tables, and navigation must come from shadcn/ui or be assembled from its primitives.
+
+```tsx
+// ✅ Compose shadcn primitives
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+// ❌ BAD — parallel custom button/input system
+import { MyButton } from "@/components/custom/my-button";
+```
+
+## Checklist
+
+- [ ] Checked `src/components/ui/` (or shadcn registry) before adding new UI
+- [ ] Used shadcn primitives or a thin wrapper only
+- [ ] Matched Figma typography, spacing, and colors when a design was specified
+- [ ] No new parallel presentational component system

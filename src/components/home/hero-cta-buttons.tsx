@@ -122,7 +122,7 @@ export function HeroCtaButtons() {
       {/* Sec Butt — Figma 1:313 · 231.651 × 52.313 */}
       <Link
         ref={exploreRef}
-        href="#events"
+        href="/events"
         data-node-id="1:313"
         onMouseEnter={onExploreEnter}
         onMouseLeave={onExploreLeave}

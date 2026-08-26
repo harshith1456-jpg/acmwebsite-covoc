@@ -1,0 +1,40 @@
+---
+description: Animation — prefer GSAP, client-only motion, reduced-motion, compositor-friendly props
+alwaysApply: true
+---
+
+# Animation
+
+## Defines
+
+- Prefer GSAP (installed; see `src/components/home/`)
+- Motion in Client Components only
+- Compositor-friendly properties
+- Respect `prefers-reduced-motion`
+
+Figma layout fidelity comes first: see `figma.mdc`. Accessibility: see `accessibility.mdc`.
+
+## Rules
+
+- Use GSAP and existing home-page patterns when adding motion. Use Framer Motion only if the user asks or it is added as a dependency.
+- Keep animation logic in Client Components; leave data fetching on the server.
+- Prefer `transform` and `opacity`; avoid animating layout properties that cause thrashing.
+- Ship intentional motion (a few purposeful effects), not decorative noise.
+- Provide reduced-motion fallbacks (skip or simplify non-essential animation).
+- Do not break Figma spacing/layout for animation’s sake.
+
+## Examples
+
+```tsx
+"use client";
+// ✅ GSAP in a client island, opacity/transform tweens
+// ❌ Animating width/top on every scroll without need; whole page as client for one tween
+```
+
+## Checklist
+
+- [ ] GSAP (or explicitly requested alternative)
+- [ ] Client Component boundary
+- [ ] Transform/opacity preferred
+- [ ] `prefers-reduced-motion` handled
+- [ ] Layout fidelity preserved

@@ -1,0 +1,48 @@
+---
+description: Next.js App Router — RSC default, Client when needed, metadata, route groups, dynamic routes
+alwaysApply: true
+---
+
+# Next.js
+
+## Defines
+
+- Prefer Server Components
+- Use Client Components only when needed
+- Metadata API for SEO
+- Route groups and dynamic routes as appropriate
+
+This Next.js version may differ from training data — read `node_modules/next/dist/docs/` before using unfamiliar APIs. Data fetching: see `data-fetching.mdc`.
+
+## Rules
+
+- Default to Server Components. Add `"use client"` only for state, effects, browser APIs, or event handlers.
+- Push client boundaries down; keep pages/layouts server when possible.
+- Export `metadata` or `generateMetadata` from route `page`/`layout` files.
+- Use route groups `(name)` for shared layouts without changing the URL.
+- Use dynamic segments `[id]`, catch-alls, and `generateStaticParams` when the route needs them.
+- Do not fetch from the DB inside Client Components — pass data from the server or use Server Actions.
+
+## Examples
+
+```tsx
+// ✅ Server page + small client island
+export const metadata = { title: "Members" };
+
+export default async function Page() {
+  const members = await getMembers();
+  return <MemberList members={members} />;
+}
+
+// ❌ Entire page as client just to handle a click
+"use client";
+export default function Page() { /* fetches + renders everything */ }
+```
+
+## Checklist
+
+- [ ] RSC by default
+- [ ] `"use client"` only where required
+- [ ] Metadata set for user-facing routes
+- [ ] Route groups / dynamic routes used correctly
+- [ ] Checked Next docs for this version when unsure

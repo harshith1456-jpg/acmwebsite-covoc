@@ -1,0 +1,72 @@
+---
+description: Data fetching and mutation conventions for acm-web (Server Components, src/data, Server Actions)
+alwaysApply: true
+---
+
+# Data Fetching & Mutations
+
+## Reads
+
+- Fetch in **Server Components** whenever possible.
+- Use helpers in `src/data/` for all DB access. Never query the DB in components, pages, or Server Actions.
+- Use `src/services/` only for external HTTP/API clients (no DB).
+
+```ts
+// ✅ Server Component
+import { getMembers } from "@/data/members";
+export default async function Page() {
+  const members = await getMembers();
+  return <MemberList members={members} />;
+}
+
+// ❌ BAD — fetch/query in the component
+export default async function Page() {
+  const res = await db.query(...);
+}
+```
+
+## Mutations (create / update / delete)
+
+1. Client Component gathers typed input and calls a co-located Server Action.
+2. `action.ts` (`"use server"`): authenticate → validate with Zod → call `src/data` (and/or `src/services` for external APIs).
+3. `src/data` runs the DB query and returns typed results.
+
+```
+src/components/feature/form.tsx   # "use client" — calls action
+src/components/feature/action.ts  # "use server" — Zod + delegates to @/data
+src/data/feature.ts               # DB helpers only
+```
+
+```ts
+// ✅ action.ts
+"use server";
+import { z } from "zod";
+import { createMember } from "@/data/members";
+
+const schema = z.object({ name: z.string().min(1) });
+
+export async function createMemberAction(input: unknown) {
+  // authenticate user first
+  const data = schema.parse(input);
+  return createMember(data);
+}
+
+// ❌ BAD — DB query inside the action
+await db.insert(...);
+```
+
+## Layers
+
+| Layer | Path | Role |
+|---|---|---|
+| DB helpers | `src/data/` | Database only; no nextjs |
+| External HTTP | `src/services/` | Axios/fetch wrappers; no DB |
+| Server Actions | `action.ts` next to caller | Auth, Zod, orchestrate |
+
+## Review checklist (mutations)
+
+- [ ] Implemented as a Server Action
+- [ ] Called from a Client Component
+- [ ] File named `action.ts` and co-located with its caller
+- [ ] Input validated with Zod before business logic
+- [ ] DB access only via `src/data` helpers

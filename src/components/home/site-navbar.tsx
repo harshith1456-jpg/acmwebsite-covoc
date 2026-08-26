@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/home", label: "HOME" },
-  { href: "#events", label: "EVENTS" },
-  { href: "#gallery", label: "GALLERY" },
-  { href: "#team", label: "TEAM" },
-  { href: "#projects", label: "PROJECTS" },
+  { href: "/events", label: "EVENTS" },
+  { href: "/home#gallery", label: "GALLERY" },
+  { href: "/home#team", label: "TEAM" },
+  { href: "/home#projects", label: "PROJECTS" },
 ] as const;
 
 export function SiteNavbar() {
@@ -50,7 +50,7 @@ export function SiteNavbar() {
 
         <div className="ml-auto flex items-center gap-3">
           <Link
-            href="#contact"
+            href="/home#contact"
             className="hidden h-8 w-[130px] items-center justify-center gap-1.5 rounded-[48px] bg-white px-6 text-[12px] font-bold tracking-[0.7px] text-black md:inline-flex"
           >
             Join Chapter
@@ -101,7 +101,7 @@ export function SiteNavbar() {
             ))}
             <li>
               <Link
-                href="#contact"
+                href="/home#contact"
                 className="inline-flex h-10 items-center justify-center rounded-full bg-white px-6 text-xs font-bold tracking-[0.7px] text-black"
                 onClick={() => setOpen(false)}
               >

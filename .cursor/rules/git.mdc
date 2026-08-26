@@ -1,0 +1,41 @@
+---
+description: Git workflow — commit only when asked; safe history; no secrets; clear messages
+alwaysApply: true
+---
+
+# Git
+
+## Defines
+
+- Commit only when the user asks
+- Safe history (no reckless force-push / hook skips)
+- Never commit secrets
+- Clear, imperative commit messages
+
+## Rules
+
+- Do not create commits unless the user explicitly requests one.
+- Do not update git config.
+- Do not force-push to `main` / `master`; warn if asked.
+- Do not skip hooks (`--no-verify`) unless the user explicitly requests it.
+- Never commit `.env`, credentials, or private keys.
+- Prefer short imperative messages focused on why (sentence case, trailing period matches this repo’s style).
+- Do not use interactive git flags (`-i`) that require TTY input.
+- Amend only when the user’s rules for amend are fully met (explicit request or hook auto-fix on your unpushed commit).
+
+## Examples
+
+```
+Add ACM website scaffold and home page.
+
+# ❌
+WIP stuff!!!
+```
+
+## Checklist
+
+- [ ] User asked for the commit
+- [ ] No secrets staged
+- [ ] Message is clear and imperative
+- [ ] No force-push to main
+- [ ] Hooks not skipped unless requested

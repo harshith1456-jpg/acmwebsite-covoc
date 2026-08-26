@@ -1,0 +1,44 @@
+---
+description: Component composition — one responsibility, reusable props, no duplicated JSX
+alwaysApply: true
+---
+
+# Components
+
+## Defines
+
+- Prefer composition over inheritance or mega-components
+- One component = one responsibility
+- Reusable, typed props
+- No duplicated JSX — extract shared pieces
+
+Figma fidelity: see `figma.mdc`. Prefer shadcn primitives: see `ui-instructions.mdc`.
+
+## Rules
+
+- Compose small components; avoid files that mix layout, data fetching, and unrelated UI.
+- Check `src/components/ui/` before adding presentational UI; wrap shadcn thinly when needed.
+- Props should be explicit and reusable; avoid leaking one-off page state into shared components.
+- If the same JSX appears in two places, extract a shared component.
+- Keep Server Components by default; add `"use client"` only for interactivity (see `nextjs.mdc`).
+
+## Examples
+
+```tsx
+// ✅ Compose primitives
+import { Button } from "@/components/ui/button";
+
+export function SaveButton({ disabled }: { disabled?: boolean }) {
+  return <Button type="submit" disabled={disabled}>Save</Button>;
+}
+
+// ❌ Mega-component with copied button markup and mixed concerns
+```
+
+## Checklist
+
+- [ ] Single responsibility
+- [ ] Composition over duplication
+- [ ] Typed, reusable props
+- [ ] No duplicated JSX
+- [ ] shadcn checked before custom UI

@@ -1,0 +1,41 @@
+---
+description: Figma fidelity — never invent UI; match spacing, typography, and design tokens exactly
+alwaysApply: true
+---
+
+# Figma
+
+## Defines
+
+- Never invent UI when a design exists
+- Match Figma exactly: spacing, typography, color, hierarchy
+- Respect design tokens / CSS variables from the design
+- Use Figma MCP when a file/node is available
+
+shadcn/ui inventory and primitives: see `ui-instructions.mdc`. Component structure: see `components.mdc`.
+
+## Rules
+
+- If a Figma design is attached or referenced, replicate it exactly — do not change margin, padding, type scale, or palette.
+- If no Figma reference is provided for a UI task, ask the user to attach a design or give a Figma link/node before inventing layout.
+- Prefer design tokens / CSS variables from the design (or project theme) over hardcoded one-off values.
+- Use Figma MCP (`get_design_context`, screenshots) when implementing from a Figma URL.
+- Do not “improve” or simplify the design unless the user explicitly asks.
+
+## Examples
+
+```tsx
+// ✅ Token / design spacing
+<div className="gap-4 px-6 pt-8">...</div>
+
+// ❌ Invented spacing or palette that fights the design
+<div className="gap-3 p-5 bg-[#7c3aed]">...</div>
+```
+
+## Checklist
+
+- [ ] Figma referenced or user asked for one
+- [ ] Spacing matches design
+- [ ] Typography matches design
+- [ ] Colors / tokens match design
+- [ ] No invented alternate UI

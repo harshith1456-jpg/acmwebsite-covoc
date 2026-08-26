@@ -1,0 +1,43 @@
+---
+description: Tailwind v4 — utility-first, no inline CSS, mobile-first, consistent spacing
+alwaysApply: true
+---
+
+# Tailwind
+
+## Defines
+
+- Utility-first styling
+- No inline CSS / style objects for layout and theme
+- Mobile-first breakpoints
+- Consistent spacing scale
+
+Theme tokens live in `src/app/globals.css` (Tailwind v4 CSS-first). Responsive breakpoints: see `responsive-design.mdc`.
+
+## Rules
+
+- Style with Tailwind utilities and `cn()` for conditional classes.
+- Do not use inline `style={{...}}` for colors, spacing, or typography that belong in utilities/tokens.
+- Write base styles for mobile, then layer `sm:` / `md:` / `lg:` / `xl:` upward.
+- Prefer spacing scale utilities (`p-4`, `gap-6`) over arbitrary values (`p-[13px]`) unless matching Figma exactly requires them.
+- Prefer CSS variables / `@theme` tokens from `globals.css` over one-off hex in class names when a token exists.
+- Avoid custom CSS files for one-off component styles unless utilities cannot express the need.
+
+## Examples
+
+```tsx
+// ✅ Utilities + cn
+import { cn } from "@/lib/utils";
+<div className={cn("flex gap-4 p-4", isOpen && "bg-muted")} />
+
+// ❌ Inline CSS for layout
+<div style={{ display: "flex", gap: 16, padding: 16 }} />
+```
+
+## Checklist
+
+- [ ] Utility-first
+- [ ] No unnecessary inline CSS
+- [ ] Mobile-first classes
+- [ ] Consistent spacing scale
+- [ ] Tokens from `globals.css` when available

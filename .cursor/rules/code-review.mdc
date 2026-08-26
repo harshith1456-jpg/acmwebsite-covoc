@@ -1,0 +1,41 @@
+---
+description: Code review — check against project rules; severity-ranked findings; no drive-by refactors
+alwaysApply: true
+---
+
+# Code Review
+
+## Defines
+
+- Review against project rules in `.cursor/rules/`
+- Severity-ranked findings
+- Report issues; do not rewrite unless asked
+- No drive-by refactors
+
+The `code-reviewer` agent should apply this rule and the rest of `.cursor/rules/` when reviewing.
+
+## Rules
+
+- Review for architecture, correctness, duplication, a11y, performance, and rule compliance.
+- Rank findings: Critical → High → Medium → Nit.
+- Prefer concrete, file-specific fixes over vague advice.
+- Do not expand scope with unrelated refactors or style-only churn.
+- When acting as reviewer, do not edit unless the user asks for fixes.
+- Call out violations of `data-fetching`, `ui-instructions`, `figma`, `architecture`, and other always-on rules.
+- Praise only when it clarifies a non-obvious good pattern; keep the report focused on risks.
+
+## Examples
+
+```
+Critical: Server Action queries the DB directly — move to src/data/.
+High: Client page fetches members — use a Server Component.
+Nit: Rename helper for clarity.
+```
+
+## Checklist
+
+- [ ] Checked against `.cursor/rules/`
+- [ ] Findings by severity
+- [ ] Concrete fix suggestions
+- [ ] No drive-by scope creep
+- [ ] Read-only unless user requested changes

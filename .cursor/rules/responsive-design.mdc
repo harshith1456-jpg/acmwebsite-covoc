@@ -1,0 +1,41 @@
+---
+description: Responsive design — mobile-first across mobile, tablet, laptop, desktop
+alwaysApply: true
+---
+
+# Responsive Design
+
+## Defines
+
+- Breakpoints: mobile → tablet → laptop → desktop
+- Never desktop-first
+
+Styling utilities: see `tailwind.mdc`. Figma frame fidelity: see `figma.mdc`.
+
+## Rules
+
+- Design and implement the mobile layout first, then enhance at larger breakpoints.
+- Cover these viewports when building UI: mobile, tablet, laptop, desktop.
+- Do not write base styles for desktop and override downward with `max-*` as the primary approach.
+- Stack / simplify on small screens; expand layout (columns, sidebars) at `md` / `lg` / `xl`.
+- Touch targets and spacing must remain usable on mobile.
+- Verify both narrow and wide layouts before considering UI done.
+- When Figma provides multiple frames, match each breakpoint — do not ship desktop-only.
+
+## Examples
+
+```tsx
+// ✅ Mobile-first
+<ul className="flex flex-col gap-4 md:flex-row md:gap-8">
+
+// ❌ Desktop-first base
+<ul className="flex flex-row max-md:flex-col">
+```
+
+## Checklist
+
+- [ ] Mobile base styles first
+- [ ] Tablet considered
+- [ ] Laptop considered
+- [ ] Desktop considered
+- [ ] No desktop-first primary approach

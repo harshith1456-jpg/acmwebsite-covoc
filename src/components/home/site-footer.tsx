@@ -5,10 +5,10 @@ import { homeAssets } from "@/components/home/assets";
 
 const SITEMAP = [
   { href: "/home", label: "Home" },
-  { href: "#events", label: "Events" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#team", label: "Team" },
-  { href: "#projects", label: "Projects" },
+  { href: "/events", label: "Events" },
+  { href: "/home#gallery", label: "Gallery" },
+  { href: "/home#team", label: "Team" },
+  { href: "/home#projects", label: "Projects" },
 ] as const;
 
 const CHAPTER = [

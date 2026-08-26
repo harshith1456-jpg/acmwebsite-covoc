@@ -1,0 +1,54 @@
+---
+description: Canonical src/ folder layout — where new code belongs
+alwaysApply: true
+---
+
+# Folder Structure
+
+## Defines
+
+- Canonical `src/` layout and ownership of each directory
+- Where new files belong so features stay discoverable
+
+Architecture layers: see `architecture.mdc`. DB/HTTP: see `data-fetching.mdc`.
+
+## Rules
+
+Place new code as follows:
+
+| Path | Role |
+| --- | --- |
+| `src/app/` | Routes, layouts, route handlers, `globals.css` |
+| `src/components/` | UI by feature (`home/`, …) + `ui/` (shadcn) |
+| `src/modules/` | Feature-domain modules (non-route logic) |
+| `src/data/` | Database helpers only |
+| `src/services/` | External HTTP/API clients only |
+| `src/hooks/` | Shared React hooks |
+| `src/providers/` | Client providers |
+| `src/store/` | Client state |
+| `src/types/` | Shared TypeScript types |
+| `src/constants/` | Shared constants |
+| `src/config/` | App config |
+| `src/utils/` | Pure helpers |
+| `src/styles/` | Extra styles if needed beyond `globals.css` |
+| `tests/` | `unit/`, `integration/`, `e2e/` |
+
+- Do not put DB queries in `components/`, `app/` pages, or Server Actions — use `src/data/`.
+- Do not put route files outside `src/app/`.
+- Co-locate Server Actions as `action.ts` next to the calling client component.
+
+## Examples
+
+```
+src/components/members/form.tsx    # client form
+src/components/members/action.ts   # server action
+src/data/members.ts                # DB helpers
+```
+
+## Checklist
+
+- [ ] File under the correct `src/` directory
+- [ ] Feature folders used for UI
+- [ ] `data` vs `services` not mixed
+- [ ] Tests under `tests/`
+- [ ] No orphan route or lib folders outside the layout

@@ -1,0 +1,48 @@
+---
+description: TypeScript — strict types, no any, typed boundaries with Zod
+alwaysApply: true
+---
+
+# TypeScript
+
+## Defines
+
+- Strict typing (`strict` in `tsconfig.json`)
+- No `any`
+- Typed props and return values
+- Validate untrusted input with Zod at boundaries
+
+Server Action validation patterns: see `data-fetching.mdc`.
+
+## Rules
+
+- Prefer explicit types for exported functions, component props, and API/data shapes.
+- Do not use `any`. Use `unknown` and narrow, or a proper type/interface.
+- Avoid unsafe assertions (`as SomeType`) unless justified and localized.
+- At Server Action / form / external API boundaries, parse with Zod before use.
+- Share domain types under `src/types/` when reused across features.
+- Prefer `import type` for type-only imports.
+
+## Examples
+
+```ts
+// ✅ unknown + Zod
+const schema = z.object({ name: z.string().min(1) });
+export async function createMemberAction(input: unknown) {
+  const data = schema.parse(input);
+  return createMember(data);
+}
+
+// ❌ any
+export async function createMemberAction(input: any) {
+  return createMember(input);
+}
+```
+
+## Checklist
+
+- [ ] No `any`
+- [ ] Props and exports typed
+- [ ] Zod at untrusted boundaries
+- [ ] `import type` where applicable
+- [ ] Shared types in `src/types/` when reused

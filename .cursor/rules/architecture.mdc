@@ -1,0 +1,44 @@
+---
+description: App Router architecture — feature-first layout, layers, clean imports, no duplicated UI
+alwaysApply: true
+---
+
+# Architecture
+
+## Defines
+
+- App Router only (no Pages Router)
+- Feature-first organization
+- Reusable components; no duplicated UI
+- Clean `@/` imports
+- Clear layers: `app` → `components` / `modules` → `data` / `services`
+
+DB access and mutations: see `data-fetching.mdc`. Folder placement: see `folder-structure.mdc`.
+
+## Rules
+
+- Routes live under `src/app/` only. Do not add `pages/`.
+- Group by feature/domain (`modules/`, feature folders under `components/`), not by technical type alone.
+- Prefer shared primitives over copy-pasted JSX. Extract when the same UI appears twice.
+- Import via `@/` path aliases — no deep relative chains (`../../../`).
+- `src/data/` = DB only; `src/services/` = external HTTP only; pages/components do not query the DB.
+- Keep route files thin: compose data helpers + UI; put business logic in `data` / `services` / co-located actions.
+
+## Examples
+
+```ts
+// ✅ Feature import
+import { getMembers } from "@/data/members";
+import { MemberList } from "@/components/members/member-list";
+
+// ❌ Pages Router or deep relatives
+import { getMembers } from "../../../lib/db";
+```
+
+## Checklist
+
+- [ ] App Router only
+- [ ] Feature-first placement
+- [ ] No duplicated UI blocks
+- [ ] `@/` imports only
+- [ ] Layers respected (`data` / `services` boundaries)

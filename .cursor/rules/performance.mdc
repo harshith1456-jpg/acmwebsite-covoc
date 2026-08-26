@@ -1,0 +1,44 @@
+---
+description: Performance — next/image, next/font, lazy loading, code splitting; avoid needless memoization
+alwaysApply: true
+---
+
+# Performance
+
+## Defines
+
+- `next/image` for images
+- `next/font` for fonts
+- Lazy loading and code splitting where appropriate
+- Memoization only when justified
+
+RSC defaults: see `nextjs.mdc`. Animation cost: see `animation.mdc`.
+
+## Rules
+
+- Use `next/image` for raster images (sizing, lazy load, modern formats) — avoid raw `<img>` unless required.
+- Load fonts with `next/font`; do not link render-blocking Google Fonts CSS in `layout` by default.
+- Lazy-load heavy client-only UI (`dynamic` / dynamic `import`) when it is below the fold or optional.
+- Prefer Server Components to shrink client JS bundles.
+- Do not add `useMemo` / `useCallback` by default; add only for measured or clearly expensive cases (follow React Compiler guidance if enabled).
+- Prefer `transform` / `opacity` for motion; avoid layout thrashing.
+- Keep third-party scripts minimal and load them strategically.
+
+## Examples
+
+```tsx
+// ✅
+import Image from "next/image";
+<Image src="/hero.jpg" alt="" width={1200} height={800} priority />
+
+// ❌ Unoptimized large img + needless memo on cheap render
+<img src="/hero.jpg" />
+```
+
+## Checklist
+
+- [ ] `next/image` for images
+- [ ] `next/font` for fonts
+- [ ] Heavy client islands lazy-loaded when useful
+- [ ] No unnecessary memoization
+- [ ] Client JS kept small via RSC

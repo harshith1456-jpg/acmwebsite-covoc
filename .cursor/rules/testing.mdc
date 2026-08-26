@@ -1,0 +1,39 @@
+---
+description: Testing — unit, integration, and e2e under tests/; no production logic only in tests
+alwaysApply: true
+---
+
+# Testing
+
+## Defines
+
+- Tests live under `tests/`
+- Layers: `unit/`, `integration/`, `e2e/`
+- Production logic stays in `src/`, not only in tests
+
+Folder layout: see `folder-structure.mdc`.
+
+## Rules
+
+- Put new tests in `tests/unit`, `tests/integration`, or `tests/e2e` as appropriate.
+- Unit-test pure helpers and data mappers; integration-test actions/data boundaries; e2e for critical user flows.
+- Do not implement production-only logic inside test files — extract to `src/` and test it.
+- Prefer testing behavior and public APIs over implementation details.
+- Mirror feature names in test file names when helpful (`members.test.ts`).
+- When adding a test runner later, keep this directory layout; do not scatter tests under random `src/` trees unless co-location is explicitly adopted project-wide.
+
+## Examples
+
+```
+tests/unit/utils/format-date.test.ts
+tests/integration/members/create-member.test.ts
+tests/e2e/home.spec.ts
+```
+
+## Checklist
+
+- [ ] Test under correct `tests/` layer
+- [ ] Logic lives in `src/`
+- [ ] Behavior-focused assertions
+- [ ] Naming matches feature
+- [ ] No flaky timing without cause
