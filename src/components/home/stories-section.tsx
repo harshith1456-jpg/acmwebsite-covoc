@@ -109,7 +109,7 @@ export function StoriesSection({ className }: { className?: string }) {
       aria-labelledby="stories-title"
       className={cn("blueprint relative scroll-mt-20 bg-page-deep text-ink", className)}
     >
-      <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 lg:px-[60px] lg:py-28">
+      <div className="mx-auto max-w-[var(--site-w,1440px)] px-5 py-20 md:px-10 lg:px-[60px] lg:py-28">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2
             id="stories-title"

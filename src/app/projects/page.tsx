@@ -17,7 +17,7 @@ export default function ProjectsPage() {
       <main className="relative isolate overflow-x-clip pb-20 pt-[96px] lg:pb-24 lg:pt-[112px]">
         <ProjectsHeader className="mb-10 lg:mb-12" />
         {/* The first project is featured: two columns wide, so the rest fill whole rows */}
-        <section aria-label="Projects" className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]">
+        <section aria-label="Projects" className="mx-auto max-w-[var(--site-w,1440px)] px-5 md:px-10 lg:px-[60px]">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {PROJECTS.map((project, index) => (
               <ProjectCard

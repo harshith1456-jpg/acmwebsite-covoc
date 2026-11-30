@@ -104,7 +104,7 @@ export function FlagshipSection() {
       style={{ height: `${100 + COUNT * SCROLL_PER_EVENT * 100}svh` } as CSSProperties}
     >
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-5 pb-6 pt-[88px] md:px-10 lg:px-[60px] lg:pb-10 lg:pt-[96px]">
+        <div className="mx-auto flex w-full max-w-[var(--site-w,1440px)] flex-1 flex-col px-5 pb-6 pt-[88px] md:px-10 lg:px-[60px] lg:pb-10 lg:pt-[96px]">
           {/* Same heading size as the other sections; the window starts right below it */}
           <div className="flex items-end justify-between gap-4">
             <h2

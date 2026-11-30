@@ -7,7 +7,7 @@ import { TITLE } from "@/lib/type";
  */
 export function EventsHeader({ className }: { className?: string }) {
   return (
-    <header className={cn("relative mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]", className)}>
+    <header className={cn("relative mx-auto max-w-[var(--site-w,1440px)] px-5 md:px-10 lg:px-[60px]", className)}>
       <h1
         data-enter-load="lines"
         className={cn(TITLE, "text-ink")}

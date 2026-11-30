@@ -119,7 +119,7 @@ export function SiteNavbar() {
         className={cn(
           // Laptops: logo at the left, the links centred in the bar, the
           // action at the right (two equal side columns keep the middle centred).
-          "relative mx-auto flex h-[72px] w-full max-w-[1440px] items-center px-5 md:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-[60px]",
+          "relative mx-auto flex h-[72px] w-full max-w-[var(--site-w,1440px)] items-center px-5 md:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-[60px]",
         )}
       >
         <Link href="/home" className="flex shrink-0 items-center gap-3 lg:justify-self-start" onClick={() => setOpen(false)}>

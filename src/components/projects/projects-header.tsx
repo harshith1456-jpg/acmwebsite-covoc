@@ -8,7 +8,7 @@ export function ProjectsHeader({ className }: { className?: string }) {
   return (
     <header
       className={cn(
-        "mx-auto flex max-w-[1440px] flex-col gap-6 px-5 md:px-10 lg:px-[60px] xl:flex-row xl:items-end xl:justify-between",
+        "mx-auto flex max-w-[var(--site-w,1440px)] flex-col gap-6 px-5 md:px-10 lg:px-[60px] xl:flex-row xl:items-end xl:justify-between",
         className,
       )}
     >
