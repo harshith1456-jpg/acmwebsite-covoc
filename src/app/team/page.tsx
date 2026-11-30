@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { SiteFooter, SiteNavbar } from "@/components/home";
+import { SiteFooter, SiteNavbar, StoriesSection } from "@/components/home";
 import { EnterAnimations } from "@/components/motion/enter-animations";
 import { FacultySection } from "@/components/team/faculty-section";
 import { TeamHeader } from "@/components/team/team-header";
@@ -19,6 +19,8 @@ export default function TeamPage() {
         <TeamHeader className="mb-14 lg:mb-20" />
         <FacultySection />
         <TeamYearContent className="mt-16 lg:mt-20" />
+        {/* After the volunteers: the people above, in their own words */}
+        <StoriesSection className="mt-20 lg:mt-28" />
         <EnterAnimations />
       </main>
       <SiteFooter />

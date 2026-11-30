@@ -64,7 +64,7 @@ export const HERO_UPDATES: readonly HeroUpdate[] = [
 ];
 
 export const ABOUT = {
-  est: "Est. 2018",
+  title: "Meet the chapter.",
   heading: "It started on 24 October 2018, as the sixth ACM student chapter in Telangana.",
   body: "We're a community of students who like building things and helping each other get better at it. Workshops, hackathons, seminars and coding contests, most of them planned, built and run by students, connecting what you learn in class with how technology works out in the world.",
   photo: { src: "/home/hero.jpg", alt: "ACM VNRVJIET members together on campus", caption: "The chapter, all together" },
@@ -137,6 +137,44 @@ export const FLAGSHIP_EVENTS: readonly FlagshipEvent[] = [
     ],
     url: "https://vnrvjiet.acm.org/webathon",
     screenshot: { src: "/home/sites/webathon.jpg", width: 2016, height: 1538 },
+  },
+];
+
+/* ── Voices of the community (home) ────────────────────────────────────── */
+
+export type Voice = {
+  id: string;
+  name: string;
+  role: string;
+  /** A round photo from public/; without one, their initials show instead */
+  photo?: string;
+  quote: string;
+};
+
+/** Members and alumni on the chapter, from the chapter's earlier site. */
+export const VOICES: readonly Voice[] = [
+  {
+    id: "siddhartha",
+    name: "Siddhartha Samisetty",
+    role: "Final year student",
+    photo: "/home/avatar-siddhartha.jpg",
+    quote:
+      "The coding culture here is unmatched. I went from knowing basic syntax to winning national hackathons thanks to the seniors' guidance.",
+  },
+  {
+    id: "rahul",
+    name: "Rahul Varma",
+    role: "Alumnus, VNR VJIET",
+    photo: "/home/avatar-rahul.jpg",
+    quote:
+      "Joining the ACM International tier gave me access to research papers that shaped my final year project. Truly a global network.",
+  },
+  {
+    id: "ananya",
+    name: "Ananya K.",
+    role: "2nd year student",
+    quote:
+      "Webathon was the most intense 24 hours of my life. I learned more about deployment in one night than in a month of classes.",
   },
 ];
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
+import { HeroUpdateLine } from "@/components/home/hero-update-line";
 import { HERO_VIDEO } from "@/components/home/hero-video";
 import { Icon } from "@/components/home/icon";
 import { NAV_HEIGHT, useHeroTone } from "@/components/home/use-hero-tone";
@@ -31,13 +32,13 @@ const SCREEN_GEOMETRY: CSSProperties = {
 };
 
 /** The two big words: big, but small enough on short screens to leave the film its height. */
-const WORD_SIZE = { "--fs": "clamp(48px, min(9.4vw, 12.2svh), 180px)" } as CSSProperties;
+const WORD_SIZE = { "--fs": "clamp(52px, min(10.2vw, 13.2svh), 196px)" } as CSSProperties;
 
 /** How far through the hero's scroll (0 to 1) the film has grown to fill the page. */
 const FILL_AT = 0.45;
 
 /** What members do here, in turn, after "Keep". */
-const WORDS = ["organizing", "competing", "innovating", "evolving"] as const;
+const WORDS = ["organizing", "competing", "innovating"] as const;
 
 /** Where the logo has finished drawing and "acm vnrvjiet" has settled, in seconds. */
 // The orange dot of the "j" lands at 6.77s and the next scene cuts in at
@@ -170,7 +171,13 @@ export function HeroSection() {
 
           {/* The film's frame: the full width of the layout, and whatever height
               the words under it leave (16:9 on phones and tablets, so nothing is cropped) */}
-          <div ref={slotRef} aria-hidden className="mb-6 mt-3 w-full max-lg:aspect-video lg:mb-8 lg:mt-4 lg:min-h-[200px] lg:flex-1" />
+          {/* On wide but short windows (a laptop with the browser's bars and
+              the taskbar taking height) full width would make the film a thin
+              strip and crop the logo, so it never gets wider than 2.7:1 and
+              sits centred. */}
+          <div className="mb-10 mt-3 flex w-full justify-center max-lg:aspect-video lg:mb-14 lg:mt-4 lg:min-h-[200px] lg:flex-1 lg:[container-type:size]">
+            <div ref={slotRef} aria-hidden className="h-full w-full lg:w-[min(100cqw,calc(100cqh*2.7))]" />
+          </div>
 
           {/* Under the film: "Keep" over the changing word on the left, the
               line about us on the right */}
@@ -206,12 +213,11 @@ export function HeroSection() {
               </span>
             </div>
 
-            {/* Beside them on the right, level with the changing word: one line
-                about us, under a short ACM-blue rule. (The updates open the
-                next section, so this screen stays the film and the words.) */}
+            {/* Beside them on the right, level with the changing word: the
+                latest news (one at a time), then one line about us */}
             <div data-hero-ui className="hero-reveal min-w-0 max-w-[480px] pb-[0.35em] md:justify-self-end">
-              <span aria-hidden className="block h-[3px] w-12 rounded-full bg-[#1478c8]" />
-              <p className="mt-5 text-pretty text-[clamp(17px,1.75vw,27px)] font-medium leading-[1.4] tracking-[-0.015em] text-ink/85">
+              <HeroUpdateLine />
+              <p className="mt-4 text-pretty text-[clamp(17px,1.5vw,23px)] font-medium leading-[1.4] tracking-[-0.015em] text-ink/85">
                 A student chapter of the Association for Computing Machinery at VNRVJIET, running workshops,
                 hackathons and coding contests.
               </p>
@@ -275,7 +281,7 @@ export function HeroSection() {
           data-scroll-cue
           onClick={() => scrollTo(FILL_AT)}
           className="hero-reveal absolute left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 text-[13px] font-medium text-ink/55 transition-colors hover:text-ink lg:text-[14px]"
-          style={{ top: "calc((var(--slot-y, 0) + var(--slot-h, 0)) * 1px + 4px)" }}
+          style={{ top: "calc((var(--slot-y, 0) + var(--slot-h, 0)) * 1px + 20px)" }}
         >
           Scroll down
           <Icon name="arrowDown" className="size-4 animate-bounce motion-reduce:animate-none" />
