@@ -198,36 +198,38 @@ export function FlagshipSection() {
                 (1440 × 900), the full width of the site and its top first,
                 nothing cut off at the side. On short windows the frame
                 narrows so it still fits under the heading. */}
-            <div data-enter="wipe" className="relative order-1 aspect-[16/10] w-full overflow-hidden rounded-[14px] lg:order-none lg:max-w-[calc((100svh_-_196px)*1.6)] lg:justify-self-end">
-              {FLAGSHIP_EVENTS.map((event, i) => (
-                <div
-                  key={event.id}
-                  ref={(el) => {
-                    panelRefs.current[i] = el;
-                  }}
-                  id={`flagship-panel-${event.id}`}
-                  role="tabpanel"
-                  aria-labelledby={`flagship-tab-${event.id}`}
-                  className="absolute inset-0"
-                  style={i === 0 ? undefined : { visibility: "hidden", opacity: 0 }}
-                >
-                  <SitePreview event={event} />
-                </div>
-              ))}
-              {/* The way out to the site that's showing, on the shot itself */}
-              {current.url ? (
-                <a
-                  href={current.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="absolute bottom-4 left-4 z-10 inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 font-display text-[14px] text-ink shadow-[0_8px_24px_-8px_rgb(4_20_40/0.55)] transition-colors hover:bg-sky lg:bottom-6 lg:left-6 lg:h-11 lg:px-5 lg:text-[15px]"
-                >
-                  {/* Short on phones, where the shot is small */}
-                  Visit <span className="max-sm:sr-only">the {current.name}</span> site
-                  <Icon name="arrowUpRight" className="size-4" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              ) : null}
+            <div data-enter="wipe" className="order-1 w-full pb-16 lg:order-none lg:max-w-[calc((100svh_-_196px)*1.6)] lg:justify-self-end">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px]">
+                {FLAGSHIP_EVENTS.map((event, i) => (
+                  <div
+                    key={event.id}
+                    ref={(el) => {
+                      panelRefs.current[i] = el;
+                    }}
+                    id={`flagship-panel-${event.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`flagship-tab-${event.id}`}
+                    className="absolute inset-0"
+                    style={i === 0 ? undefined : { visibility: "hidden", opacity: 0 }}
+                  >
+                    <SitePreview event={event} />
+                  </div>
+                ))}
+                {/* The way out to the site that's showing, on the shot itself */}
+                {current.url ? (
+                  <a
+                    href={current.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="absolute bottom-4 left-4 z-10 inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 font-display text-[14px] text-ink shadow-[0_8px_24px_-8px_rgb(4_20_40/0.55)] transition-colors hover:bg-sky lg:bottom-6 lg:left-6 lg:h-11 lg:px-5 lg:text-[15px]"
+                  >
+                    {/* Short on phones, where the shot is small */}
+                    Visit <span className="max-sm:sr-only">the {current.name}</span> site
+                    <Icon name="arrowUpRight" className="size-4" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                ) : null}
+              </div>
             </div>
           </div>
         </div>
