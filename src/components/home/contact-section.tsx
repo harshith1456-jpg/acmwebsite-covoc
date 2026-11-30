@@ -18,7 +18,7 @@ export function ContactSection() {
       aria-labelledby="contact-title"
       className="blueprint relative scroll-mt-20 bg-page text-ink"
     >
-      <div className="mx-auto grid max-w-[var(--site-w,1440px)] gap-16 px-5 py-20 max-md:gap-12 max-md:py-16 md:px-10 lg:grid-cols-12 lg:gap-12 lg:px-[60px] lg:py-28">
+      <div className="mx-auto grid max-w-[1440px] gap-16 px-5 py-20 md:px-10 lg:grid-cols-12 lg:gap-12 lg:px-[60px] lg:py-28">
         <div className="flex flex-col lg:col-span-6">
           <h2
             id="contact-title"
@@ -38,7 +38,7 @@ export function ContactSection() {
           <div data-enter="rise" className="mt-12 lg:mt-auto lg:pt-16">
             <a
               href={`mailto:${CHAPTER.email}`}
-              className="group inline-flex items-center gap-2 font-display text-[clamp(28px,2.8vw,44px)] leading-none max-md:text-[24px] tracking-[-0.02em]"
+              className="group inline-flex items-center gap-2 font-display text-[clamp(28px,2.8vw,44px)] leading-none tracking-[-0.02em]"
             >
               <span className="underline decoration-ink/24 decoration-[0.05em] underline-offset-[0.2em] transition-colors group-hover:decoration-ink">
                 {CHAPTER.email}

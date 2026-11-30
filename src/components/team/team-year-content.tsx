@@ -21,7 +21,7 @@ export function TeamYearContent({ className }: { className?: string }) {
 
   return (
     <div className={className}>
-      <div className="mx-auto flex max-w-[var(--site-w,1440px)] justify-end px-5 md:px-10 lg:px-[60px]">
+      <div className="mx-auto flex max-w-[1440px] justify-end px-5 md:px-10 lg:px-[60px]">
         <YearDropdown years={YEARS} selectedYear={year} onSelectYear={setYear} label="Team of" />
       </div>
 
@@ -54,7 +54,7 @@ function VolunteersYearSection({ team, className }: { team: TeamData; className?
   return (
     <section
       aria-labelledby="volunteers-title"
-      className={cn("mx-auto max-w-[var(--site-w,1440px)] px-5 md:px-10 lg:px-[60px]", className)}
+      className={cn("mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]", className)}
     >
       <GroupHeading id="volunteers" title={title} count={total} />
       <div data-enter="rise" className="mt-8 lg:mt-10">

@@ -332,23 +332,6 @@ html {
 }
 
 
-/*
- * The site's page width. Big screens that are short for their width (the
- * browser's bars and the taskbar take the height) get the same layout as a
- * 1440x900 laptop, shrunk to the height under the navbar (820px there), so
- * every page, the navbar and the home page's first screen (which shrinks the
- * same way, see hero-section.tsx) share the same edges.
- */
-:root {
-  --site-w: 1440px;
-}
-
-@media (min-width: 1500px) {
-  :root {
-    --site-w: min(1440px, calc((100svh - 80px) * 1440 / 820));
-  }
-}
-
 /* The updates line's ring: fills once per update (see hero-update-line.tsx) */
 @keyframes hero-ring {
   from {

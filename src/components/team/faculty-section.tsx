@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export function FacultySection({ className }: { className?: string }) {
   const { title, member, message } = FACULTY;
   return (
-    <section aria-labelledby="faculty-title" className={cn("mx-auto max-w-[var(--site-w,1440px)] px-5 md:px-10 lg:px-[60px]", className)}>
+    <section aria-labelledby="faculty-title" className={cn("mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]", className)}>
       <GroupHeading id="faculty" title={title} />
       <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,260px)_1fr] md:items-end md:gap-12 lg:mt-10 xl:grid-cols-[300px_1fr] xl:gap-16">
         <div data-enter="rise" className="group w-full max-w-[300px]">

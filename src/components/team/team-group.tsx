@@ -24,7 +24,7 @@ export function TeamGroup({
   const count = placeholders ? size : members.length;
 
   return (
-    <section aria-labelledby={`${id}-title`} className={cn("mx-auto max-w-[var(--site-w,1440px)] px-5 md:px-10 lg:px-[60px]", className)}>
+    <section aria-labelledby={`${id}-title`} className={cn("mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]", className)}>
       <GroupHeading id={id} title={title} count={count} />
       <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-10 md:gap-x-8 lg:mt-10">
         {placeholders

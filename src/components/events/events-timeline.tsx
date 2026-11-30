@@ -108,7 +108,7 @@ export function EventsTimeline() {
   }, [active, count]);
 
   return (
-    <div className="mx-auto max-w-[var(--site-w,1440px)] px-5 md:px-10 lg:px-[60px]">
+    <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]">
       {/* ── Year dropdown on the right side ──────────────────────────────── */}
       <div className="mb-10 flex justify-end lg:mb-14">
         <YearDropdown

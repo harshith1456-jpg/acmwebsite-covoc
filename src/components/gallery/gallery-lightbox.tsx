@@ -99,7 +99,7 @@ export function GalleryLightbox({ photos, index, onIndexChange }: GalleryLightbo
           </div>
         </div>
 
-        <div className="mx-auto flex w-full max-w-[var(--site-w,1440px)] items-center gap-4 px-5 py-5 md:px-10 lg:px-[60px] lg:py-7">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center gap-4 px-5 py-5 md:px-10 lg:px-[60px] lg:py-7">
           <div className="min-w-0 flex-1">
             <DialogTitle className="text-[16px] font-normal leading-[1.4] text-white lg:text-[18px]">{photo.caption}</DialogTitle>
             <DialogDescription className="mt-1 text-[13px] tabular-nums text-white/55 lg:text-[14px]">

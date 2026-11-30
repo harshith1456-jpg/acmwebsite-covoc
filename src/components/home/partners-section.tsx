@@ -25,7 +25,7 @@ export function PartnersSection() {
 
   return (
     <section id="partners" aria-labelledby="partners-title" data-nav-blue className={cn("relative scroll-mt-20", BLUE_BAND)}>
-      <div className="mx-auto max-w-[var(--site-w,1440px)] px-5 py-20 max-md:py-16 md:px-10 lg:px-[60px] lg:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 lg:px-[60px] lg:py-28">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h2
             id="partners-title"
@@ -57,7 +57,7 @@ export function PartnersSection() {
         ) : null}
 
         <div data-enter="rise" className="mt-14 flex flex-col gap-6 border-t border-white/15 pt-10 sm:flex-row sm:items-center sm:justify-between lg:mt-20">
-          <p className="max-w-[34ch] font-display font-semibold text-[clamp(24px,2.4vw,36px)] max-md:text-[20px] leading-[1.15] tracking-[-0.015em]">
+          <p className="max-w-[34ch] font-display font-semibold text-[clamp(24px,2.4vw,36px)] leading-[1.15] tracking-[-0.015em]">
             {PARTNERS_COPY.pitch}
           </p>
           <ActionLink href={PITCH_HREF} tone="white" chip className="self-start sm:self-auto">

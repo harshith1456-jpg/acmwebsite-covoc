@@ -24,9 +24,9 @@ export function AboutSection() {
       aria-labelledby="about-title"
       // Rises over the full-screen film; the navbar's blur starts here.
       data-nav-glass-from
-      className="blueprint relative z-20 -mt-[40svh] scroll-mt-20 overflow-hidden rounded-t-[28px] bg-page text-ink [--hall-bg:var(--color-page)] motion-reduce:mt-0 max-md:mt-0"
+      className="blueprint relative z-20 -mt-[40svh] scroll-mt-20 overflow-hidden rounded-t-[28px] bg-page text-ink [--hall-bg:var(--color-page)] motion-reduce:mt-0"
     >
-      <div className="relative mx-auto max-w-[var(--site-w,1440px)] px-5 pb-20 pt-14 max-md:pb-16 md:px-10 lg:px-[60px] lg:pb-28 lg:pt-20">
+      <div className="relative mx-auto max-w-[1440px] px-5 pb-20 pt-14 md:px-10 lg:px-[60px] lg:pb-28 lg:pt-20">
         <p
           aria-hidden
           data-est
