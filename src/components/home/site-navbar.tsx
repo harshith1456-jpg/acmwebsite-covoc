@@ -145,7 +145,8 @@ export function SiteNavbar() {
         </ul>
 
         <ActionLink
-          href="/home#contact"
+          href="https://aspireup.ai/organization/acm-vnrvjiet/event/100199"
+          external
           data-nav-cta=""
           tone={onBlue ? "white" : "blue"}
           className="hidden h-11 lg:justify-self-end lg:px-5 xl:px-6 transition-[background-color,color,box-shadow] duration-300 [text-shadow:none] [html[data-hero-tone=busy]_&]:bg-white [html[data-hero-tone=busy]_&]:text-ink [html[data-hero-tone=busy]_&]:shadow-[0_2px_16px_rgba(0,0,0,0.35)] [html[data-hero-tone=dark]_&]:bg-white [html[data-hero-tone=dark]_&]:text-ink lg:inline-flex"
@@ -185,7 +186,7 @@ export function SiteNavbar() {
               </li>
             ))}
           </ul>
-          <ActionLink href="/home#contact" tone="solid" className="mt-auto w-full" onClick={() => setOpen(false)}>
+          <ActionLink href="https://aspireup.ai/organization/acm-vnrvjiet/event/100199" tone="solid" className="mt-auto w-full" onClick={() => setOpen(false)}>
             Join the chapter
           </ActionLink>
         </div>

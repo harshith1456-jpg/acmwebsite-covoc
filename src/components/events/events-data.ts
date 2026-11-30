@@ -20,15 +20,15 @@ export const formatDate = (date: string) => date.charAt(0) + date.slice(1).toLow
 
 export const TIMELINE_EVENTS: EventItem[] = [
   {
-    id: "webathon-5",
-    title: "Webathon 5.0",
+    id: "webathon-4",
+    title: "Webathon 4.0",
     description:
       "Flagship 24–hour hackathon pushing the boundaries of modern web development and distributed systems.",
-    date: "SEPTEMBER 2024",
-    year: "2024",
+    date: "FEBRUARY 2026",
+    year: "2026",
     badge: "500+ Participants",
     alignment: "left",
-    photo: { src: "/events/webathon-5.jpg", alt: "Students gathered around a phone at Webathon 4.0" },
+    photo: { src: "/events/webathon-4.jpg", alt: "Students gathered around a phone at Webathon 4.0" },
     drawing: "webathon",
   },
   {
@@ -36,8 +36,8 @@ export const TIMELINE_EVENTS: EventItem[] = [
     title: "Query Quest",
     description:
       "The event featured mystery-based SQL challenges, to test logical thinking and database problem-solving abilities",
-    date: "SEPTEMBER 2024",
-    year: "2024",
+    date: "MARCH 2026",
+    year: "2026",
     badge: "150+ Participants",
     alignment: "right",
     photo: { src: "/events/query-quest.jpg", alt: "Students at lab computers during Query Quest" },
@@ -48,8 +48,8 @@ export const TIMELINE_EVENTS: EventItem[] = [
     title: "AI Continuum",
     description:
       "Expert-led session exploring LLMs, diffusion models, and the ethical landscape of AI development.",
-    date: "OCTOBER 2024",
-    year: "2024",
+    date: "JANUARY 2026",
+    year: "2026",
     badge: "300+ Participants",
     alignment: "left",
     photo: { src: "/events/ai-continuum.jpg", alt: "A speaker with a mic talking to the room at AI Continuum" },
@@ -59,9 +59,9 @@ export const TIMELINE_EVENTS: EventItem[] = [
     id: "protocol-zero",
     title: "Protocol Zero",
     description:
-      "High-stakes CTF tournament focused on penetration testing, cryptography, and forensics.",
-    date: "AUGUST 2024",
-    year: "2024",
+      "Interactive introductory technology session exploring web development, cybersecurity, and Data Science through live demonstrations and engaging quizzes.",
+    date: "DECEMBER 2025",
+    year: "2025",
     badge: "200+ Participants",
     alignment: "right",
     photo: { src: "/events/protocol-zero-stage.jpg", alt: "The auditorium stage with Protocol Zero on the screens" },
@@ -71,9 +71,9 @@ export const TIMELINE_EVENTS: EventItem[] = [
     id: "tech-tournament",
     title: "Tech Tournament",
     description:
-      "Sustainability-themed hackathon building solutions for climate change and urban efficiency.",
-    date: "SEPTEMBER 2024",
-    year: "2024",
+      "A 1 v 1 intensive coding competition that tests logical thinking, problem-solving, and algorithmic skills in a time-bound environment.",
+    date: "NOVEMBER 2025",
+    year: "2025",
     badge: "400+ Participants",
     alignment: "left",
     photo: { src: "/events/tech-tournament.jpg", alt: "Organisers and faculty together in the lab at Tech Tournament" },
@@ -83,9 +83,9 @@ export const TIMELINE_EVENTS: EventItem[] = [
     id: "winter-coding-contest-5",
     title: "Winter Coding Contest 5.0",
     description:
-      "Winter of Code initiative mentored by industry veterans to foster open-source excellence.",
-    date: "JUNE 2024",
-    year: "2024",
+      "A national competitive programming showdown , challenging student teams across india in dsa and algorithmic problem-solving.",
+    date: "24th October, 2025 & 1st November, 2025",
+    year: "2025",
     badge: "80+ Contributors",
     alignment: "right",
     photo: { src: "/events/winter-coding-contest-5.jpg", alt: "Winners holding certificates on stage at Winter Coding Contest 5.0" },
@@ -96,8 +96,8 @@ export const TIMELINE_EVENTS: EventItem[] = [
     title: "Replcon",
     description:
       "Prestigious alumni networking dinner and awards ceremony celebrating technical achievements.",
-    date: "MAY 2024",
-    year: "2024",
+    date: "AUG 2025",
+    year: "2025",
     badge: "250+ Attendees",
     alignment: "left",
     photo: { src: "/events/replcon.jpg", alt: "Two winners receiving their prizes at Replcon" },
