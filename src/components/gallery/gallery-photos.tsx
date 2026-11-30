@@ -120,7 +120,7 @@ export function GalleryPhotos({ className }: { className?: string }) {
   const widths = useMemo(() => columnWidths(stacks), [stacks]);
 
   return (
-    <div className={cn("mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]", className)}>
+    <div className={cn("mx-auto max-w-[var(--site-w,1440px)] px-5 md:px-10 lg:px-[60px]", className)}>
       <div className="flex flex-col gap-4 pb-6 lg:pb-8 xl:flex-row xl:items-end xl:justify-between">
         <h1
           data-enter-load="lines"

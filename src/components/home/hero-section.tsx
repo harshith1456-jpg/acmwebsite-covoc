@@ -32,15 +32,13 @@ const SCREEN_GEOMETRY: CSSProperties = {
 };
 
 /** The two big words: big, but small enough on short screens to leave the film its height. */
-/*
- * Big but short windows (wide screens where the browser's bars and the taskbar
- * take the height; smaller laptops keep the stacked layout),
- * the classes marked [@media(min-width:1500px)_and_(max-height:820px)]: the
- * film stays the full width of the layout and the logo must not be cut, so
- * the content gives way instead. "Keep" and the word share one smaller line,
- * the line about us drops out (the updates stay), and the gaps tighten.
- * (Written out in full each time: Tailwind only sees whole class names.)
+/**
+ * Phones: no scroll zoom. The first screen is just the film at the top and
+ * the words under it, at their natural height; the film plays in a loop and
+ * doesn't wait on the logo, since there's no zoom to wait for.
  */
+const PHONE = "(max-width: 767px)";
+const isPhone = () => window.matchMedia(PHONE).matches;
 
 /** How far through the hero's scroll (0 to 1) the film has grown to fill the page. */
 const FILL_AT = 0.45;
@@ -107,7 +105,7 @@ export function HeroSection() {
     const video = videoRef.current;
     const stage = stageRef.current;
     if (!video || !stage) return;
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || isPhone()) return;
     let running = false;
     let frame = 0;
     const watch = () => {
@@ -167,25 +165,36 @@ export function HeroSection() {
   };
 
   return (
-    <section ref={sectionRef} aria-labelledby="hero-title" className="relative h-[220svh] motion-reduce:h-auto">
+    <section ref={sectionRef} aria-labelledby="hero-title" className="relative h-[220svh] motion-reduce:h-auto max-md:h-auto">
       <div
         ref={stageRef}
-        className="blueprint sticky top-0 h-[100svh] min-h-[600px] overflow-hidden bg-page motion-reduce:relative"
+        className="blueprint sticky top-0 h-[100svh] min-h-[600px] overflow-hidden bg-page motion-reduce:relative max-md:relative max-md:h-auto max-md:min-h-0"
       >
-        <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col max-lg:justify-center px-5 pb-8 pt-[80px] md:px-10 lg:px-[60px] lg:pb-10">
+        {/* Big screens that are short for their width (the browser's bars and
+            the taskbar take the height) show the same layout as a 1440x900
+            laptop, shrunk as a whole to fit the height (--hero-s, set in
+            usePlaceScreen); the spare width becomes margin either side. */}
+        <div
+          style={{
+            transform: "scale(var(--hero-s, 1))",
+            transformOrigin: "top center",
+            height: "calc(100% / var(--hero-s, 1))",
+            // The room for the navbar stays its real size
+            paddingTop: "calc(80px / var(--hero-s, 1))",
+          }}
+          className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col px-5 pb-8 pt-[80px] max-md:pb-12 md:px-10 md:max-lg:justify-center lg:px-[60px] lg:pb-10">
           <h1 id="hero-title" className="sr-only">
             Keep {WORDS[0]}: ACM VNRVJIET
           </h1>
 
           {/* The film's frame: the full width of the layout, and whatever height
               the words under it leave (16:9 on phones and tablets, so nothing
-              is cropped; on short laptop windows the words give way, see the note at the top) */}
+              is cropped) */}
           <div
             ref={slotRef}
             aria-hidden
             className={cn(
-              "mb-10 mt-3 w-full max-lg:aspect-video lg:mb-14 lg:mt-4 lg:min-h-[200px] lg:flex-1",
-              "[@media(min-width:1500px)_and_(max-height:820px)]:mb-7 [@media(min-width:1500px)_and_(max-height:820px)]:mt-2",
+              "mb-10 mt-3 w-full max-lg:aspect-video lg:mb-14 lg:mt-4 lg:min-h-[200px] lg:flex-1"
             )}
           />
 
@@ -198,9 +207,7 @@ export function HeroSection() {
             <div
               aria-hidden
               className={cn(
-                "flex flex-col font-display text-[length:var(--fs)] font-semibold leading-[0.9] tracking-[-0.045em] [--fs:clamp(52px,min(10.2vw,13.2svh),196px)]",
-                // One line, and smaller, on short laptop windows
-                "[@media(min-width:1500px)_and_(max-height:820px)]:flex-row [@media(min-width:1500px)_and_(max-height:820px)]:items-baseline [@media(min-width:1500px)_and_(max-height:820px)]:gap-[0.24em] [@media(min-width:1500px)_and_(max-height:820px)]:[--fs:clamp(52px,min(6vw,10svh),110px)]",
+                "flex flex-col font-display text-[length:var(--fs)] font-semibold leading-[0.9] tracking-[-0.045em] [--fs:clamp(52px,min(10.2vw,13.2svh),196px)]"
               )}
             >
               <span data-word="left" className="text-ink">
@@ -230,7 +237,7 @@ export function HeroSection() {
                 latest news (one at a time), then one line about us */}
             <div data-hero-ui className="hero-reveal min-w-0 max-w-[480px] pb-[0.35em] md:justify-self-end">
               <HeroUpdateLine />
-              <p className={cn("mt-4 text-pretty text-[clamp(17px,1.5vw,23px)] font-medium leading-[1.4] tracking-[-0.015em] text-ink/85", "[@media(min-width:1500px)_and_(max-height:820px)]:hidden")}>
+              <p className={cn("mt-4 text-pretty text-[clamp(17px,1.5vw,23px)] font-medium leading-[1.4] tracking-[-0.015em] text-ink/85")}>
                 A student chapter of the Association for Computing Machinery at VNRVJIET, running workshops,
                 hackathons and coding contests.
               </p>
@@ -294,8 +301,7 @@ export function HeroSection() {
           data-scroll-cue
           onClick={() => scrollTo(FILL_AT)}
           className={cn(
-            "hero-reveal absolute left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 mt-2 text-[13px] font-medium text-ink/55 transition-colors hover:text-ink lg:text-[14px]",
-            "[@media(min-width:1500px)_and_(max-height:820px)]:[--cue-gap:4px]",
+            "hero-reveal absolute left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 text-[13px] font-medium text-ink/55 transition-colors hover:text-ink max-md:hidden lg:text-[14px]"
           )}
           style={{ top: "calc((var(--slot-y, 0) + var(--slot-h, 0)) * 1px + var(--cue-gap, 20px))" }}
         >
@@ -320,6 +326,14 @@ function usePlaceScreen(
     const slot = slotRef.current;
     if (!stage || !slot) return;
     const place = () => {
+      // Big but short screens: shrink the layout to fit (see the note on the
+      // layout itself). Set before measuring, so the frame is read at size.
+      // (The height under the navbar, against a 1440x900 laptop's.)
+      const scale = window.innerWidth >= 1500 ? Math.min(1, (window.innerHeight - 80) / 820) : 1;
+      stage.style.setProperty("--hero-s", String(scale));
+      // Its side padding stays the real 60px the rest of the site uses
+      const box = slot.parentElement;
+      if (box) box.style.paddingInline = scale < 1 ? `${60 / scale}px` : "";
       const s = stage.getBoundingClientRect();
       const r = slot.getBoundingClientRect();
       stage.style.setProperty("--slot-x", String(r.left - s.left));
@@ -401,6 +415,9 @@ function useHeroMotion(
           );
       });
       turnsRef.current = turns;
+
+      // Phones: no scroll zoom (see PHONE)
+      if (isPhone()) return;
 
       // Scroll: the film grows to fill the page; the words and the line clear out.
       const tl = gsap.timeline({

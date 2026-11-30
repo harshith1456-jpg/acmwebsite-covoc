@@ -30,7 +30,7 @@ export function MembershipSection() {
       aria-labelledby="membership-title"
       className="blueprint relative scroll-mt-20 overflow-hidden bg-page text-ink"
     >
-      <div className="relative mx-auto max-w-[1440px] px-5 py-20 md:px-10 lg:px-[60px] lg:py-28">
+      <div className="relative mx-auto max-w-[var(--site-w,1440px)] px-5 py-20 max-md:py-16 md:px-10 lg:px-[60px] lg:py-28">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h2
             id="membership-title"
@@ -68,7 +68,7 @@ function PlanPane({ tier }: { tier: MembershipTier }) {
       <p className="text-[14px] text-ink/70 lg:text-[15px]">{tier.scope}</p>
       <h3
         id={`tier-${tier.id}`}
-        className="mt-1.5 font-display text-[clamp(28px,2.6vw,40px)] leading-[1.05] tracking-[-0.02em]"
+        className="mt-1.5 font-display text-[clamp(28px,2.6vw,40px)] max-md:text-[24px] leading-[1.05] tracking-[-0.02em]"
       >
         {tier.name}
       </h3>
