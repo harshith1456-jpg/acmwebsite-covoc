@@ -10,7 +10,7 @@ import {
   PartnersSection,
   SiteFooter,
   SiteNavbar,
-  StoriesSection,
+  VoicesSection,
 } from "@/components/home";
 import { EnterAnimations } from "@/components/motion/enter-animations";
 
@@ -31,7 +31,7 @@ export default function HomePage() {
         <MomentsSection />
         <PartnersSection />
         <MembershipSection />
-        <StoriesSection />
+        <VoicesSection />
         <ContactSection />
         <EnterAnimations />
       </main>

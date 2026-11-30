@@ -5,14 +5,13 @@ import { useEffect, useRef, type RefObject } from "react";
 import { AuditoriumDrawing } from "@/components/home/auditorium-drawing";
 import { Polaroid } from "@/components/home/polaroid";
 import { RollingNumber } from "@/components/home/rolling-number";
-import { UpdatesStrip } from "@/components/home/updates-strip";
 import { ABOUT, STATS } from "@/constants/home";
 import { gsap, prefersReducedMotion, SplitText } from "@/lib/gsap";
 
 /**
- * "Est. 2018", after Brisko's "Est. 1983": the year in big type, a tech
- * seminar in a packed auditorium that draws itself in as you scroll, the
- * group photo dropped on like a print, and the numbers counting up.
+ * "Meet the chapter.": who we are in big type, a tech seminar in a packed
+ * auditorium that draws itself in as you scroll, the group photo dropped on
+ * like a print, the story (since 24 October 2018), and the numbers counting up.
  */
 export function AboutSection() {
   const ref = useRef<HTMLElement>(null);
@@ -28,15 +27,12 @@ export function AboutSection() {
       className="blueprint relative z-20 -mt-[40svh] scroll-mt-20 overflow-hidden rounded-t-[28px] bg-page text-ink [--hall-bg:var(--color-page)] motion-reduce:mt-0"
     >
       <div className="relative mx-auto max-w-[1440px] px-5 pb-20 pt-14 md:px-10 lg:px-[60px] lg:pb-28 lg:pt-20">
-        {/* What's on now, first thing after the film */}
-        <UpdatesStrip className="mb-14 lg:mb-20" />
-
         <p
           aria-hidden
           data-est
           className="whitespace-nowrap font-display font-semibold text-[clamp(44px,6vw,96px)] leading-[0.92] tracking-[-0.025em] text-ink"
         >
-          {ABOUT.est}
+          {ABOUT.title}
         </p>
 
         {/* The seminar and the chapter photo, 60/40 */}
@@ -74,11 +70,11 @@ export function AboutSection() {
           </div>
 
           {/* The chapter in numbers, rolling in like an odometer */}
-          <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-ink/15 pt-10 lg:mt-20 lg:grid-cols-4 lg:gap-x-12 lg:pt-12">
+          <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 lg:mt-20 lg:grid-cols-4 lg:gap-x-12">
             {STATS.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse gap-3">
                 <dt className="text-[15px] text-ink/60 lg:text-[17px]">{stat.label}</dt>
-                <dd className="font-display text-[clamp(40px,4.6vw,76px)] font-semibold leading-none tracking-[-0.03em] text-ink">
+                <dd className="font-display text-[clamp(40px,4.6vw,76px)] font-semibold leading-none tracking-[-0.03em] text-[#1478c8]">
                   <RollingNumber value={stat.value} suffix={stat.suffix} />
                 </dd>
               </div>

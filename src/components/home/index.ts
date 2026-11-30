@@ -8,3 +8,4 @@ export { PartnersSection } from "./partners-section";
 export { SiteFooter } from "./site-footer";
 export { SiteNavbar } from "./site-navbar";
 export { StoriesSection } from "./stories-section";
+export { VoicesSection } from "./voices-section";

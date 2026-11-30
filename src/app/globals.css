@@ -332,6 +332,16 @@ html {
 }
 
 
+/* The updates line's ring: fills once per update (see hero-update-line.tsx) */
+@keyframes hero-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes grow-x {
   from {
     transform: scaleX(0);

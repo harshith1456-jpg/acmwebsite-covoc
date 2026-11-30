@@ -27,7 +27,7 @@ const CONTROL =
  * button stops them; the other buttons go back, forward, or straight to
  * anyone in the row of small portraits.
  */
-export function StoriesSection() {
+export function StoriesSection({ className }: { className?: string }) {
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   // Paused with the button: stays paused until played again.
@@ -107,7 +107,7 @@ export function StoriesSection() {
       ref={sectionRef}
       id="stories"
       aria-labelledby="stories-title"
-      className="blueprint relative scroll-mt-20 bg-page-deep text-ink"
+      className={cn("blueprint relative scroll-mt-20 bg-page-deep text-ink", className)}
     >
       <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 lg:px-[60px] lg:py-28">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
