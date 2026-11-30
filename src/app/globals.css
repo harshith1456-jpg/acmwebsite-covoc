@@ -5,11 +5,43 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Wide windows, where the navbar's content sits centred with room either side */
+  --breakpoint-3xl: 100rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
-  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* White and blue: a white page, navy ink, ACM blue accents */
+  --color-night: #0b2540;
+  --color-deep: #0b2a5b;
+  --color-base: #06101c;
+  --color-panel: #0c111b;
+  --color-line: rgb(12 42 71 / 0.1);
+  /* Cool light grey for cards and panels on the white page */
+  --color-mist: #f3f6fa;
+  /* The page: white with about 4% ACM blue in it, so it isn't stark */
+  --color-page: #f5f9fd;
+  /* The deeper of the two light shades: about 8% ACM blue, for every other light section */
+  --color-page-deep: #ebf3fb;
+  --color-pop-blue: #1478c8;
+  --color-pop-sky: #d4eaf8;
+  --color-pop-ice: #e3eeff;
+  --color-alert: #c2263a;
+  /* ACM blues, after the chapter logo's cerulean diamond: midnight page,
+     ocean-navy panels, cerulean accent, pale sky for light surfaces */
+  --color-electric: #1478c8;
+  /* ACM blue lifted for the dark first screen, where #1478c8 reads dull */
+  --color-bright-blue: #2b9bff;
+  --color-sky: #d4eaf8;
+  --color-ink: #0c2a47;
+  /* The hero film's own navy (behind the video before it loads) */
+  --color-film: #1066b0;
+  /* Off-white with a hint of blue, for light sections */
+  --color-paper: #f5f6ff;
   --color-acm-primary: var(--acm-primary);
   --color-acm-accent: var(--acm-accent);
   --color-acm-muted: var(--acm-muted);
@@ -52,15 +84,19 @@
 }
 
 :root {
+  /* Sections written against the older font variables pick up the new faces */
+  --font-plus-jakarta: var(--font-jakarta);
+  --font-inter: var(--font-jakarta);
+
   /* ACM design tokens (from Figma) */
   --acm-bg-start: #051424;
   --acm-bg-end: #134d8a;
   --acm-footer: #0d0e0f;
-  --acm-primary: #007abc;
+  --acm-primary: #1f6feb;
   --acm-accent: #06a8ff;
   --acm-gradient-from: #00a6ff;
   --acm-gradient-to: #01ffea;
-  --acm-muted: #c4c7c8;
+  --acm-muted: rgb(255 255 255 / 0.72);
   --acm-text: #e3e2e3;
   --acm-nav-text: #f9f8ff;
   --acm-card: rgba(255, 255, 255, 0.03);
@@ -144,4 +180,212 @@
   html {
     @apply font-sans;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Convoke-style layer                                                 */
+/* ------------------------------------------------------------------ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped,
+html.scroll-locked {
+  overflow: hidden;
+}
+
+/* Keep the scrollbar's space when the page is held still, so nothing shifts */
+html {
+  scrollbar-gutter: stable;
+}
+
+::selection {
+  background: var(--color-pop-blue);
+  color: #fff;
+}
+
+.acm-home :focus-visible:not(input, textarea, select) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Text fields show focus on their own underline, not a box. Autofill keeps
+   the field see-through instead of painting a light box behind the text. */
+.acm-home :is(input, textarea):-webkit-autofill {
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+  transition: background-color 600000s 0s;
+}
+
+/* Waiting to animate in as the page opens (see EnterAnimations) */
+.enter-pending [data-enter-load] {
+  opacity: 0;
+}
+
+/* Heading line masks (EnterAnimations) leave room for accents above and
+   descenders below, so a resting "y" or "p" isn't cut off. */
+.split-line-mask {
+  padding-top: 0.08em;
+  padding-bottom: 0.24em;
+  margin-top: -0.08em;
+  margin-bottom: -0.24em;
+}
+
+/* Hero entrance: hidden until GSAP takes over, with a CSS failsafe so the
+   content can never stay invisible if the script is slow or fails. */
+@media (scripting: enabled) {
+  .hero-reveal {
+    opacity: 0;
+    animation: hero-failsafe 0s 2.4s forwards;
+  }
+}
+
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Infinite photo ticker */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker var(--ticker-duration, 40s) linear infinite;
+}
+
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Outlined display type (alternates with solid words in the guide band) */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+}
+
+/*
+ * Type weights. Semibold for headings, which carry each page; medium for the
+ * rest of the display face (buttons, links, labels); reading text regular.
+ * In the base layer, so a weight utility on an element still wins.
+ */
+@layer base {
+  :where(.font-display) {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+
+  :is(h1, h2, h3) {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  .acm-home :is(h1, h2, h3) {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Home canvas: the page's blue-tinted white */
+.acm-home {
+  isolation: isolate;
+  background-color: var(--color-page);
+  color: var(--color-ink);
+}
+
+/* Bracketed section label */
+.tag-label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-pop-blue);
+}
+
+/* On blue bands */
+.on-blue .tag-label {
+  color: var(--color-pop-sky);
+}
+
+.tag-label::before {
+  content: "[";
+}
+
+.tag-label::after {
+  content: "]";
+}
+
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+/* Liquid button: a band of light crossing the pill, over and over, while it's hovered */
+@keyframes liquid-sweep {
+  0% {
+    transform: translateX(-180%) rotate(-18deg);
+    opacity: 0;
+  }
+  28%,
+  55% {
+    opacity: 0.7;
+  }
+  83%,
+  100% {
+    transform: translateX(220%) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+.group:hover .liquid-sweep {
+  animation: liquid-sweep 1.45s ease-in-out infinite;
+}
+
+/*
+ * Blueprint grid: faint ACM-blue graph-paper lines behind a light section,
+ * fading out towards its edges. The section needs `position: relative`;
+ * the grid sits behind its content.
+ */
+.blueprint {
+  isolation: isolate;
+}
+
+.blueprint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(rgb(20 120 200 / 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(20 120 200 / 0.075) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center -1px;
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%),
+    linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
 }

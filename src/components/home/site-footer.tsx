@@ -2,146 +2,80 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { homeAssets } from "@/components/home/assets";
+import { CHAPTER, SOCIAL_LINKS } from "@/constants/home";
+import { NAV_LINKS } from "@/constants/navigation";
+import { BLUE_BAND } from "@/lib/glass";
+import { cn } from "@/lib/utils";
 
-const SITEMAP = [
-  { href: "/home", label: "Home" },
-  { href: "/events", label: "Events" },
-  { href: "/home#gallery", label: "Gallery" },
-  { href: "/home#team", label: "Team" },
-  { href: "/home#projects", label: "Projects" },
-] as const;
-
-const CHAPTER = [
+const ACM_LINKS = [
+  { href: "https://www.acm.org/", label: "acm.org" },
   { href: "https://dl.acm.org/", label: "ACM Digital Library" },
-  { href: "#membership", label: "Member Benefits" },
-  { href: "#", label: "Code of Conduct" },
-  { href: "#", label: "Brand Assets" },
+  { href: "https://www.acm.org/membership/membership-options", label: "ACM membership" },
 ] as const;
 
-const SOCIAL = [
-  { href: "https://github.com/", icon: homeAssets.iconGithub, label: "GitHub" },
-  {
-    href: "https://www.linkedin.com/",
-    icon: homeAssets.iconLinkedin,
-    label: "LinkedIn",
-  },
-  {
-    href: "https://www.instagram.com/",
-    icon: homeAssets.iconInstagram,
-    label: "Instagram",
-  },
-] as const;
+const linkClass = "text-[16px] text-white/80 hover:text-white";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/5 bg-[#0d0e0f] pt-16 pb-12 md:pt-[97px] md:pb-12">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-16 px-5 md:gap-24 md:px-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
-          <div className="flex flex-col gap-8 md:col-span-5">
-            <div className="flex items-center gap-4">
-              <div className="relative size-12 overflow-hidden">
-                <Image
-                  src={homeAssets.logoFooter}
-                  alt="ACM VNRVJIET"
-                  fill
-                  className="object-contain"
-                  sizes="48px"
-                />
-              </div>
-              <div className="h-8 w-px bg-white/10" aria-hidden />
-              <p className="text-[24px] font-bold tracking-[-0.6px] text-white">
-                ACM VNRVJIET
-              </p>
-            </div>
-            <p className="max-w-[384px] text-[16px] leading-[26px] text-[var(--acm-muted)]">
-              A premier student organization at VNR Vignana Jyothi Institute of
-              Engineering and Technology, dedicated to elevating the computing
-              community since 2012.
+    <footer data-nav-blue className={cn("relative overflow-hidden", BLUE_BAND)}>
+      <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]">
+        <div className="grid gap-12 pt-16 md:grid-cols-12 md:gap-8 lg:pt-24">
+          <div className="md:col-span-5">
+            <Link href="/home" className="inline-flex items-center gap-3">
+              <Image src={homeAssets.logoFooter} alt="" width={40} height={40} className="size-10" />
+              <span className="font-display font-semibold text-[22px] tracking-[-0.02em]">{CHAPTER.name}</span>
+            </Link>
+            <p className="mt-5 max-w-[34ch] text-[16px] leading-[1.6] text-white/75">
+              The ACM student chapter at VNRVJIET, Hyderabad. Here since {CHAPTER.founded}.
             </p>
-            <div className="flex gap-4">
-              {SOCIAL.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                  className="flex size-10 items-center justify-center rounded-full border border-white/10"
-                >
-                  <span className="relative size-5 overflow-hidden">
-                    <Image
-                      src={item.icon}
-                      alt=""
-                      fill
-                      className="object-contain"
-                      sizes="20px"
-                    />
-                  </span>
-                </a>
-              ))}
-            </div>
+            <a href={`mailto:${CHAPTER.email}`} className="mt-5 inline-block text-[16px] text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+              {CHAPTER.email}
+            </a>
           </div>
 
-          <div className="md:col-span-2 md:col-start-9">
-            <h3 className="mb-8 text-[12px] font-bold uppercase tracking-[1.2px] text-white">
-              SITEMAP
-            </h3>
-            <ul className="flex flex-col gap-4">
-              {SITEMAP.map((link) => (
+          <nav aria-label="Footer" className="md:col-span-2 md:col-start-7">
+            <h2 className="font-display text-[15px] font-medium text-white/60">Explore</h2>
+            <ul className="mt-5 flex flex-col gap-3">
+              {NAV_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-[16px] leading-6 text-[var(--acm-muted)] hover:text-white"
-                  >
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
+          </nav>
+
+          <div className="md:col-span-2">
+            <h2 className="font-display text-[15px] font-medium text-white/60">ACM</h2>
+            <ul className="mt-5 flex flex-col gap-3">
+              {ACM_LINKS.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} target="_blank" rel="noreferrer" className={linkClass}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div id="chapter" className="md:col-span-2 md:col-start-11">
-            <h3 className="mb-8 text-[12px] font-bold uppercase tracking-[1.2px] text-white">
-              CHAPTER
-            </h3>
-            <ul className="flex flex-col gap-4">
-              {CHAPTER.map((link) => (
+          <div className="md:col-span-2">
+            <h2 className="font-display text-[15px] font-medium text-white/60">Follow</h2>
+            <ul className="mt-5 flex flex-col gap-3">
+              {SOCIAL_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-[16px] leading-6 text-[var(--acm-muted)] hover:text-white"
-                    target={link.href.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      link.href.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                  >
+                  <a href={link.href} target="_blank" rel="noreferrer" className={linkClass}>
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/5 pt-8 md:flex-row md:items-center md:justify-between md:pt-12">
-          <p className="text-[12px] leading-4 text-[var(--acm-muted)]">
-            © 2026 ACM Student Chapter VNRVJIET. All rights reserved.
-          </p>
-          <div className="flex flex-wrap gap-8">
-            {["Privacy Policy", "Terms of Use", "Cookie Settings"].map(
-              (label) => (
-                <Link
-                  key={label}
-                  href="#"
-                  className="text-[12px] font-medium leading-4 text-[var(--acm-muted)] hover:text-white"
-                >
-                  {label}
-                </Link>
-              ),
-            )}
-          </div>
+        <div className="mt-14 flex flex-col gap-2 border-t border-white/15 py-6 text-[14px] text-white/65 md:flex-row md:justify-between">
+          <p>© {new Date().getFullYear()} ACM Student Chapter, VNRVJIET</p>
+          <p>Built by students, for students</p>
         </div>
       </div>
     </footer>

@@ -1,0 +1,15 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Netlify runs the Next.js build and publishes .next. The Next.js runtime
+# below turns the build into the live site (pages, images, the / redirect);
+# it's named here because a site created through the API doesn't get it
+# added automatically.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

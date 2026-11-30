@@ -1,29 +1,40 @@
-"use client";
-
 import type { EventItem } from "@/components/events/events-data";
+import { formatDate } from "@/components/events/events-data";
+import { GLASS } from "@/lib/glass";
 import { cn } from "@/lib/utils";
 
 interface EventCardProps {
   event: EventItem;
+  /** Keeps heading ids unique when the same event appears in two layouts. */
+  layout?: "wide" | "stacked";
   className?: string;
 }
 
-export function EventCard({ event, className }: EventCardProps) {
+/** One event on the timeline: when, what, and how many came. */
+export function EventCard({ event, layout = "wide", className }: EventCardProps) {
+  const headingId = `event-${layout}-${event.id}`;
   return (
     <article
+      data-event-card
+      aria-labelledby={headingId}
       className={cn(
-        "group relative w-full overflow-hidden rounded-[20px] bg-white p-6 sm:p-8",
-        "shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 ease-out",
-        "hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(6,168,255,0.22)]",
-        "border border-white/40",
-        className
+        GLASS,
+        "p-6 lg:p-8",
+        className,
       )}
     >
-      <h3 className="font-[family-name:var(--font-plus-jakarta)] text-[22px] font-bold leading-tight tracking-[-0.015em] text-[#0284c7] sm:text-[24px]">
+      <p className="border-b border-ink/10 pb-4 text-[14px] text-ink/80">
+        {formatDate(event.date)}
+      </p>
+      <h2
+        id={headingId}
+        className="mt-5 font-display text-[clamp(26px,2.3vw,34px)] leading-[1.08] tracking-[-0.015em] text-ink"
+      >
         {event.title}
-      </h3>
-      <p className="mt-3 text-[15px] leading-[1.6] text-[#1e293b] sm:text-[16px]">
-        {event.description}
+      </h2>
+      <p className="mt-3 text-[16px] leading-[1.6] text-ink/80">{event.description}</p>
+      <p className="mt-6 inline-flex rounded-full border border-ink/12 px-3.5 py-1.5 text-[13.5px] text-ink/86">
+        {event.badge.toLowerCase()}
       </p>
     </article>
   );

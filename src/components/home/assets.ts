@@ -1,7 +1,7 @@
 export const homeAssets = {
   hero: "/home/hero.jpg",
-  logoNav: "/home/logo-nav.png",
-  logoFooter: "/home/logo-footer.png",
+  logoNav: "/home/acm-chapter-logo.png",
+  logoFooter: "/home/acm-chapter-logo-160.png",
   winterCoding: "/home/winter-coding.jpg",
   webathon: "/home/webathon.jpg",
   avatarSiddhartha: "/home/avatar-siddhartha.jpg",

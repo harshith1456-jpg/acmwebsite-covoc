@@ -1,152 +1,101 @@
-import Image from "next/image";
-import Link from "next/link";
-
-import { homeAssets } from "@/components/home/assets";
-import { SectionHeading } from "@/components/home/section-heading";
+import { ActionLink } from "@/components/home/action-link";
+import { Icon } from "@/components/home/icon";
+import { MEMBERSHIP, type MembershipTier } from "@/constants/home";
+import { GLASS } from "@/lib/glass";
 import { cn } from "@/lib/utils";
+import { TITLE } from "@/lib/type";
 
-const TIERS = [
-  {
-    name: "Local",
-    label: "CHAPTER TIER",
-    description:
-      "Perfect for students looking to engage with our immediate campus community and local tech ecosystem.",
-    benefits: [
-      "Priority access to college hackathons & workshops",
-      "Peer-to-peer mentorship program",
-      "Local event certificates and credentials",
-    ],
-    cta: "Join ACM",
-    href: "#contact",
-    icon: homeAssets.iconUsers,
-    iconWrap:
-      "border border-[rgba(0,122,188,0.29)] bg-white",
-    checkWrap: "bg-white/20",
-    cardBorder: "border-[rgba(0,122,188,0.29)]",
-    buttonClass:
-      "border border-white/10 bg-[var(--acm-primary)] text-white",
+/** Navy for the chapter, ACM blue for ACM worldwide. */
+const TONES = {
+  chapter: {
+    value: "text-ink",
+    check: "bg-ink text-white",
+    cta: "solid",
   },
-  {
-    name: "Global",
-    label: "INTERNATIONAL TIER",
-    description:
-      "For the serious researcher and developer seeking the full range of ACM's worldwide intellectual resources.",
-    benefits: [
-      "Full ACM Digital Library Access ($100+ Value)",
-      "Global research & student competition eligibility",
-      "Lifetime acm.org email alias & journals",
-    ],
-    cta: "VISIT SITE",
-    href: "https://www.acm.org/",
-    icon: homeAssets.iconGlobe,
-    iconWrap: "bg-[var(--acm-primary)]",
-    checkWrap: "bg-[var(--acm-primary)]",
-    cardBorder: "border-white/30",
-    buttonClass:
-      "bg-white text-[var(--acm-primary)] shadow-[0px_20px_25px_-5px_rgba(255,255,255,0.1),0px_8px_10px_-6px_rgba(255,255,255,0.1)]",
+  global: {
+    value: "text-pop-blue",
+    check: "bg-pop-blue text-white",
+    cta: "outline",
   },
-] as const;
+} as const;
 
+/**
+ * Two ways in, as two panes of blue-tinted frosted glass: the chapter on
+ * campus and ACM worldwide. Nothing moves.
+ */
 export function MembershipSection() {
   return (
-    <section id="membership" className="overflow-hidden px-5 py-16 md:px-20 md:py-[120px]">
-      <div className="mx-auto flex w-full max-w-[1120px] flex-col items-center gap-12 md:gap-20">
-        <SectionHeading
-          eyebrow="COMMUNITY TIERS"
-          title="Membership Options"
-          align="left"
-          titleClassName="md:leading-12"
-        />
+    <section
+      id="membership"
+      aria-labelledby="membership-title"
+      className="blueprint relative scroll-mt-20 overflow-hidden bg-page text-ink"
+    >
+      <div className="relative mx-auto max-w-[1440px] px-5 py-20 md:px-10 lg:px-[60px] lg:py-28">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <h2
+            id="membership-title"
+            data-enter="lines"
+            className={cn(TITLE, "lg:col-span-7")}
+          >
+            Membership
+          </h2>
+          <p data-enter="rise" className="max-w-[44ch] text-[17px] leading-[1.6] text-ink/80 lg:col-span-5 lg:mb-2 lg:text-[18px]">
+            Two ways in. Start with the chapter on campus, then go global with ACM.
+          </p>
+        </div>
 
-        <div className="flex w-full max-w-[1024px] flex-col gap-8 md:flex-row md:gap-12">
-          {TIERS.map((tier) => (
-            <article
-              key={tier.name}
-              className={cn(
-                "relative flex flex-1 flex-col overflow-hidden rounded-[32px] border bg-white/[0.03] p-8 backdrop-blur-[10px] md:min-h-[618px] md:p-[57px]",
-                tier.cardBorder,
-              )}
-            >
-              <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-white/5 blur-[32px]" />
-
-              <div className="relative flex flex-1 flex-col gap-10">
-                <div className="flex items-center gap-4">
-                  <div
-                    className={cn(
-                      "flex size-14 items-center justify-center rounded-2xl",
-                      tier.iconWrap,
-                    )}
-                  >
-                    <span className="relative h-5 w-7 overflow-hidden">
-                      <Image
-                        src={tier.icon}
-                        alt=""
-                        fill
-                        className="object-contain"
-                        sizes="28px"
-                      />
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-[family-name:var(--font-plus-jakarta)] text-[30px] font-semibold leading-9 text-white">
-                      {tier.name}
-                    </h3>
-                    <p className="text-[12px] font-medium uppercase tracking-[1.2px] text-white/60">
-                      {tier.label}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="font-[family-name:var(--font-plus-jakarta)] text-[18px] leading-[29.25px] text-[var(--acm-muted)]">
-                  {tier.description}
-                </p>
-
-                <ul className="flex flex-col gap-6 pb-2">
-                  {tier.benefits.map((benefit) => (
-                    <li key={benefit} className="flex gap-4">
-                      <span
-                        className={cn(
-                          "mt-1 flex size-5 shrink-0 items-center justify-center rounded-full",
-                          tier.checkWrap,
-                        )}
-                      >
-                        <span className="relative h-[7px] w-[9px] overflow-hidden">
-                          <Image
-                            src={homeAssets.iconCheck}
-                            alt=""
-                            fill
-                            className="object-contain"
-                            sizes="9px"
-                          />
-                        </span>
-                      </span>
-                      <span className="text-[16px] leading-6 text-[var(--acm-muted)]">
-                        {benefit}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href={tier.href}
-                  target={tier.href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    tier.href.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className={cn(
-                    "mt-auto flex w-full items-center justify-center rounded-2xl py-5 font-[family-name:var(--font-plus-jakarta)] text-[16px] font-extrabold uppercase tracking-[1.6px]",
-                    tier.buttonClass,
-                  )}
-                >
-                  {tier.cta}
-                </Link>
-              </div>
-            </article>
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:mt-16 lg:gap-6">
+          {MEMBERSHIP.map((tier) => (
+            <PlanPane key={tier.id} tier={tier} />
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function PlanPane({ tier }: { tier: MembershipTier }) {
+  const tone = TONES[tier.id === "chapter" ? "chapter" : "global"];
+  return (
+    <article
+      aria-labelledby={`tier-${tier.id}`}
+      data-enter="rise"
+      className={cn(
+        GLASS,
+        "flex flex-col rounded-[28px] p-7 text-ink lg:p-10",
+      )}
+    >
+      <p className="text-[14px] text-ink/70 lg:text-[15px]">{tier.scope}</p>
+      <h3
+        id={`tier-${tier.id}`}
+        className="mt-1.5 font-display text-[clamp(28px,2.6vw,40px)] leading-[1.05] tracking-[-0.02em]"
+      >
+        {tier.name}
+      </h3>
+
+      <p className="mt-8 flex items-baseline gap-3">
+        <span className={cn("font-display font-semibold text-[clamp(48px,4.6vw,72px)] leading-none tracking-[-0.025em]", tone.value)}>
+          {tier.highlight.value}
+        </span>
+        <span className="text-[15px] text-ink/70 lg:text-[16px]">{tier.highlight.label}</span>
+      </p>
+
+      <ul className="mt-8 flex flex-col gap-4 border-t border-ink/10 pt-8">
+        {tier.perks.map((perk) => (
+          <li key={perk} className="flex gap-3.5 text-[16px] leading-[1.5] text-ink/85 lg:text-[17px]">
+            <span className={cn("mt-[1px] flex size-6 shrink-0 items-center justify-center rounded-full", tone.check)}>
+              <Icon name="check" className="size-3.5" strokeWidth={2.5} />
+            </span>
+            {perk}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-auto pt-10">
+        <ActionLink href={tier.cta.href} external={tier.cta.external} tone={tone.cta} chip>
+          {tier.cta.label}
+        </ActionLink>
+      </div>
+    </article>
   );
 }
