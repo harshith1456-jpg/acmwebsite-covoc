@@ -32,7 +32,14 @@ const SCREEN_GEOMETRY: CSSProperties = {
 };
 
 /** The two big words: big, but small enough on short screens to leave the film its height. */
-const WORD_SIZE = { "--fs": "clamp(52px, min(10.2vw, 13.2svh), 196px)" } as CSSProperties;
+/*
+ * Short laptop windows (the browser's bars and the taskbar take the height),
+ * the classes marked [@media(min-width:1024px)_and_(max-height:820px)]: the
+ * film stays the full width of the layout and the logo must not be cut, so
+ * the content gives way instead. "Keep" and the word share one smaller line,
+ * the line about us drops out (the updates stay), and the gaps tighten.
+ * (Written out in full each time: Tailwind only sees whole class names.)
+ */
 
 /** How far through the hero's scroll (0 to 1) the film has grown to fill the page. */
 const FILL_AT = 0.45;
@@ -170,14 +177,16 @@ export function HeroSection() {
           </h1>
 
           {/* The film's frame: the full width of the layout, and whatever height
-              the words under it leave (16:9 on phones and tablets, so nothing is cropped) */}
-          {/* On wide but short windows (a laptop with the browser's bars and
-              the taskbar taking height) full width would make the film a thin
-              strip and crop the logo, so it never gets wider than 2.7:1 and
-              sits centred. */}
-          <div className="mb-10 mt-3 flex w-full justify-center max-lg:aspect-video lg:mb-14 lg:mt-4 lg:min-h-[200px] lg:flex-1 lg:[container-type:size]">
-            <div ref={slotRef} aria-hidden className="h-full w-full lg:w-[min(100cqw,calc(100cqh*2.7))]" />
-          </div>
+              the words under it leave (16:9 on phones and tablets, so nothing
+              is cropped; on short laptop windows the words give way, see the note at the top) */}
+          <div
+            ref={slotRef}
+            aria-hidden
+            className={cn(
+              "mb-10 mt-3 w-full max-lg:aspect-video lg:mb-14 lg:mt-4 lg:min-h-[200px] lg:flex-1",
+              "[@media(min-width:1024px)_and_(max-height:820px)]:mb-7 [@media(min-width:1024px)_and_(max-height:820px)]:mt-2",
+            )}
+          />
 
           {/* Under the film: "Keep" over the changing word on the left, the
               line about us on the right */}
@@ -187,8 +196,11 @@ export function HeroSection() {
           <div className="grid gap-5 md:grid-cols-[auto_minmax(220px,1fr)] md:items-end md:gap-10 lg:gap-20">
             <div
               aria-hidden
-              className="flex flex-col font-display text-[length:var(--fs)] font-semibold leading-[0.9] tracking-[-0.045em]"
-              style={WORD_SIZE}
+              className={cn(
+                "flex flex-col font-display text-[length:var(--fs)] font-semibold leading-[0.9] tracking-[-0.045em] [--fs:clamp(52px,min(10.2vw,13.2svh),196px)]",
+                // One line, and smaller, on short laptop windows
+                "[@media(min-width:1024px)_and_(max-height:820px)]:flex-row [@media(min-width:1024px)_and_(max-height:820px)]:items-baseline [@media(min-width:1024px)_and_(max-height:820px)]:gap-[0.24em] [@media(min-width:1024px)_and_(max-height:820px)]:[--fs:clamp(52px,min(6vw,10svh),110px)]",
+              )}
             >
               <span data-word="left" className="text-ink">
                 <span data-word-inner className="hero-reveal block">Keep</span>
@@ -217,7 +229,7 @@ export function HeroSection() {
                 latest news (one at a time), then one line about us */}
             <div data-hero-ui className="hero-reveal min-w-0 max-w-[480px] pb-[0.35em] md:justify-self-end">
               <HeroUpdateLine />
-              <p className="mt-4 text-pretty text-[clamp(17px,1.5vw,23px)] font-medium leading-[1.4] tracking-[-0.015em] text-ink/85">
+              <p className={cn("mt-4 text-pretty text-[clamp(17px,1.5vw,23px)] font-medium leading-[1.4] tracking-[-0.015em] text-ink/85", "[@media(min-width:1024px)_and_(max-height:820px)]:hidden")}>
                 A student chapter of the Association for Computing Machinery at VNRVJIET, running workshops,
                 hackathons and coding contests.
               </p>
@@ -280,8 +292,11 @@ export function HeroSection() {
           type="button"
           data-scroll-cue
           onClick={() => scrollTo(FILL_AT)}
-          className="hero-reveal absolute left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 text-[13px] font-medium text-ink/55 transition-colors hover:text-ink lg:text-[14px]"
-          style={{ top: "calc((var(--slot-y, 0) + var(--slot-h, 0)) * 1px + 20px)" }}
+          className={cn(
+            "hero-reveal absolute left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 text-[13px] font-medium text-ink/55 transition-colors hover:text-ink lg:text-[14px]",
+            "[@media(min-width:1024px)_and_(max-height:820px)]:[--cue-gap:4px]",
+          )}
+          style={{ top: "calc((var(--slot-y, 0) + var(--slot-h, 0)) * 1px + var(--cue-gap, 20px))" }}
         >
           Scroll down
           <Icon name="arrowDown" className="size-4 animate-bounce motion-reduce:animate-none" />
