@@ -151,7 +151,11 @@ export type Voice = {
   quote: string;
 };
 
-/** Members and alumni on the chapter, from the chapter's earlier site. */
+/**
+ * Members and alumni on the chapter. Toned down from the chapter's earlier
+ * site, same meaning in plainer words: check each one with the person before
+ * it goes live.
+ */
 export const VOICES: readonly Voice[] = [
   {
     id: "siddhartha",
@@ -159,7 +163,7 @@ export const VOICES: readonly Voice[] = [
     role: "Final year student",
     photo: "/home/avatar-siddhartha.jpg",
     quote:
-      "The coding culture here is unmatched. I went from knowing basic syntax to winning national hackathons thanks to the seniors' guidance.",
+      "I came in knowing only basic syntax. The seniors were always around to help, and that's honestly what got me to my first hackathon wins.",
   },
   {
     id: "rahul",
@@ -167,14 +171,14 @@ export const VOICES: readonly Voice[] = [
     role: "Alumnus, VNR VJIET",
     photo: "/home/avatar-rahul.jpg",
     quote:
-      "Joining the ACM International tier gave me access to research papers that shaped my final year project. Truly a global network.",
+      "The ACM membership gave me access to the research papers I needed for my final year project. That alone made it worth it.",
   },
   {
     id: "ananya",
     name: "Ananya K.",
     role: "2nd year student",
     quote:
-      "Webathon was the most intense 24 hours of my life. I learned more about deployment in one night than in a month of classes.",
+      "Webathon was 24 hours of very little sleep. I learnt more about deploying an app that night than in weeks of class.",
   },
 ];
 
