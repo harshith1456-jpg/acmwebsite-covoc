@@ -284,7 +284,7 @@ export const MEMBERSHIP: readonly MembershipTier[] = [
       "Certificates for the events you take part in",
       "An acm.org email forwarding address and XRDS, ACM's student magazine",
     ],
-    cta: { label: "Join ACM", href: "/home#contact" },
+    cta: { label: "Join ACM", href: "https://aspireup.ai/organization/acm-vnrvjiet/event/100199" },
     highlight: { value: `${new Intl.NumberFormat("en-IN").format(MEMBER_COUNT)}+`, label: "members on campus" },
   },
   {

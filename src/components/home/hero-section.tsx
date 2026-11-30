@@ -294,7 +294,7 @@ export function HeroSection() {
           data-scroll-cue
           onClick={() => scrollTo(FILL_AT)}
           className={cn(
-            "hero-reveal absolute left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 text-[13px] font-medium text-ink/55 transition-colors hover:text-ink lg:text-[14px]",
+            "hero-reveal absolute left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 mt-2 text-[13px] font-medium text-ink/55 transition-colors hover:text-ink lg:text-[14px]",
             "[@media(min-width:1500px)_and_(max-height:820px)]:[--cue-gap:4px]",
           )}
           style={{ top: "calc((var(--slot-y, 0) + var(--slot-h, 0)) * 1px + var(--cue-gap, 20px))" }}

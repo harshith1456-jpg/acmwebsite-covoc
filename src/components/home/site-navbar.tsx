@@ -57,7 +57,8 @@ export function SiteNavbar() {
   useEffect(() => {
     const bands = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-blue]"));
     const middle = `${NAV_HEIGHT / 2}px`;
-    const triggers = bands.map((band) =>
+    let triggers: Array<ReturnType<typeof ScrollTrigger.create>> = [];
+    triggers = bands.map((band) =>
       ScrollTrigger.create({
         trigger: band,
         start: `top ${middle}`,

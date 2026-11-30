@@ -31,7 +31,7 @@ export function HeroUpdateLine({ className }: { className?: string }) {
 
   return (
     <div
-      className={cn("border-b border-ink/15 pb-3", className)}
+      className={cn("py-1", className)}
       onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
