@@ -28,7 +28,7 @@ export const TIMELINE_EVENTS: EventItem[] = [
     year: "2026",
     badge: "500+ Participants",
     alignment: "left",
-    photo: { src: "/events/webathon-4.jpg", alt: "Students gathered around a phone at Webathon 4.0" },
+    photo: { src: "/events/webathon-5.jpg", alt: "Students gathered around a phone at Webathon 4.0" },
     drawing: "webathon",
   },
   {

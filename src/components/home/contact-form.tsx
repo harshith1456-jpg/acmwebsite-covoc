@@ -18,9 +18,9 @@ const schema = z.object({
 type Field = keyof z.infer<typeof schema>;
 type Errors = Partial<Record<Field, string>>;
 
-/** Open fields: just a line underneath, no box, on the black section. */
+/** Keep the field controls transparent so the outlined fieldset frames them. */
 const FIELD =
-  "h-14 rounded-none border-0 border-b border-ink/20 bg-transparent px-0 text-[18px] text-ink shadow-none placeholder:text-ink/45 focus-visible:border-ink focus-visible:shadow-[0_1px_0_0_var(--color-ink)] focus-visible:ring-0 aria-invalid:border-alert aria-invalid:ring-0 md:text-[20px] dark:bg-transparent";
+  "h-12 w-full rounded-none border-0 bg-transparent px-0 py-2 text-[16px] text-ink shadow-none outline-none placeholder:text-ink/45 focus-visible:border-0 focus-visible:ring-0 aria-invalid:border-0 aria-invalid:ring-0 md:text-[18px] dark:bg-transparent";
 
 /**
  * Writes the message into the visitor's email app, addressed to the chapter.
@@ -117,16 +117,26 @@ export function ContactForm() {
 
 function FieldWrap({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id} className="text-[14px] text-ink/68">
-        {label}
-      </Label>
+    <fieldset
+      className={cn(
+        "group min-w-0 rounded-lg border bg-white/25 px-5 transition-colors focus-within:border-electric focus-within:ring-2 focus-within:ring-electric/15",
+        error ? "border-alert" : "border-ink/25",
+      )}
+    >
+      <legend className="px-1.5">
+        <Label
+          htmlFor={id}
+          className="text-[14px] font-medium text-ink/72 transition-colors group-focus-within:text-electric"
+        >
+          {label}
+        </Label>
+      </legend>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-[13px] text-alert">
+        <p id={`${id}-error`} className="pb-2 text-[13px] text-alert">
           {error}
         </p>
       ) : null}
-    </div>
+    </fieldset>
   );
 }
