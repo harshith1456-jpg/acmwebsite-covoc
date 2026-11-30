@@ -198,7 +198,7 @@ export function FlagshipSection() {
                 (1440 × 900), the full width of the site and its top first,
                 nothing cut off at the side. On short windows the frame
                 narrows so it still fits under the heading. */}
-            <div data-enter="wipe" className="relative order-1 aspect-[16/10] w-full overflow-hidden rounded-[14px] lg:order-none lg:max-w-[calc((100svh_-_196px)*1.6)] lg:justify-self-end">
+            <div data-enter="wipe" className="relative order-1 aspect-[16/10] w-full overflow-hidden rounded-[14px] lg:order-none lg:max-w-[calc((100svh_-_260px)*1.6)] lg:justify-self-end">
               {FLAGSHIP_EVENTS.map((event, i) => (
                 <div
                   key={event.id}

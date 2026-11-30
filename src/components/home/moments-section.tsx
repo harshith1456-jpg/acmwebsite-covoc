@@ -61,7 +61,7 @@ export function MomentsSection() {
             id="moments-title"
             data-own-motion
             data-moments-heading
-            className={cn(TITLE, "text-[clamp(60px,9.6vw,150px)] origin-bottom text-center [text-shadow:0.03em_0.03em_0_var(--color-page-deep)]")}
+            className={cn(TITLE, "text-[clamp(60px,9.6vw,150px)] leading-[0.86] origin-bottom text-center [text-shadow:0.03em_0.03em_0_var(--color-page-deep)]")}
           >
             {MOMENTS.heading.map((line) => (
               <span key={line} className="block">

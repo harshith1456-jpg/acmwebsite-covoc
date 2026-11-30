@@ -33,8 +33,9 @@ const SCREEN_GEOMETRY: CSSProperties = {
 
 /** The two big words: big, but small enough on short screens to leave the film its height. */
 /*
- * Short laptop windows (the browser's bars and the taskbar take the height),
- * the classes marked [@media(min-width:1024px)_and_(max-height:820px)]: the
+ * Big but short windows (wide screens where the browser's bars and the taskbar
+ * take the height; smaller laptops keep the stacked layout),
+ * the classes marked [@media(min-width:1500px)_and_(max-height:820px)]: the
  * film stays the full width of the layout and the logo must not be cut, so
  * the content gives way instead. "Keep" and the word share one smaller line,
  * the line about us drops out (the updates stay), and the gaps tighten.
@@ -184,7 +185,7 @@ export function HeroSection() {
             aria-hidden
             className={cn(
               "mb-10 mt-3 w-full max-lg:aspect-video lg:mb-14 lg:mt-4 lg:min-h-[200px] lg:flex-1",
-              "[@media(min-width:1024px)_and_(max-height:820px)]:mb-7 [@media(min-width:1024px)_and_(max-height:820px)]:mt-2",
+              "[@media(min-width:1500px)_and_(max-height:820px)]:mb-7 [@media(min-width:1500px)_and_(max-height:820px)]:mt-2",
             )}
           />
 
@@ -199,7 +200,7 @@ export function HeroSection() {
               className={cn(
                 "flex flex-col font-display text-[length:var(--fs)] font-semibold leading-[0.9] tracking-[-0.045em] [--fs:clamp(52px,min(10.2vw,13.2svh),196px)]",
                 // One line, and smaller, on short laptop windows
-                "[@media(min-width:1024px)_and_(max-height:820px)]:flex-row [@media(min-width:1024px)_and_(max-height:820px)]:items-baseline [@media(min-width:1024px)_and_(max-height:820px)]:gap-[0.24em] [@media(min-width:1024px)_and_(max-height:820px)]:[--fs:clamp(52px,min(6vw,10svh),110px)]",
+                "[@media(min-width:1500px)_and_(max-height:820px)]:flex-row [@media(min-width:1500px)_and_(max-height:820px)]:items-baseline [@media(min-width:1500px)_and_(max-height:820px)]:gap-[0.24em] [@media(min-width:1500px)_and_(max-height:820px)]:[--fs:clamp(52px,min(6vw,10svh),110px)]",
               )}
             >
               <span data-word="left" className="text-ink">
@@ -229,7 +230,7 @@ export function HeroSection() {
                 latest news (one at a time), then one line about us */}
             <div data-hero-ui className="hero-reveal min-w-0 max-w-[480px] pb-[0.35em] md:justify-self-end">
               <HeroUpdateLine />
-              <p className={cn("mt-4 text-pretty text-[clamp(17px,1.5vw,23px)] font-medium leading-[1.4] tracking-[-0.015em] text-ink/85", "[@media(min-width:1024px)_and_(max-height:820px)]:hidden")}>
+              <p className={cn("mt-4 text-pretty text-[clamp(17px,1.5vw,23px)] font-medium leading-[1.4] tracking-[-0.015em] text-ink/85", "[@media(min-width:1500px)_and_(max-height:820px)]:hidden")}>
                 A student chapter of the Association for Computing Machinery at VNRVJIET, running workshops,
                 hackathons and coding contests.
               </p>
@@ -294,7 +295,7 @@ export function HeroSection() {
           onClick={() => scrollTo(FILL_AT)}
           className={cn(
             "hero-reveal absolute left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 text-[13px] font-medium text-ink/55 transition-colors hover:text-ink lg:text-[14px]",
-            "[@media(min-width:1024px)_and_(max-height:820px)]:[--cue-gap:4px]",
+            "[@media(min-width:1500px)_and_(max-height:820px)]:[--cue-gap:4px]",
           )}
           style={{ top: "calc((var(--slot-y, 0) + var(--slot-h, 0)) * 1px + var(--cue-gap, 20px))" }}
         >
