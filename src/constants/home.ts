@@ -46,9 +46,9 @@ export const HERO_UPDATES: readonly HeroUpdate[] = [
     cta: { label: "See events", href: "/events" },
   },
   {
-    id: "webathon-6",
+    id: "webathon-5",
     tag: "Coming soon",
-    title: "Webathon 6.0",
+    title: "Webathon 5.0",
     detail: "Our 24-hour hackathon is back. Dates out soon.",
     icon: "code",
     cta: { label: "See events", href: "/events" },

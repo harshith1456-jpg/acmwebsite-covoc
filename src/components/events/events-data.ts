@@ -92,8 +92,8 @@ export const TIMELINE_EVENTS: EventItem[] = [
     drawing: "snowman",
   },
   {
-    id: "replcon",
-    title: "Replcon",
+    id: "replicon",
+    title: "Replicon",
     description:
       "Prestigious alumni networking dinner and awards ceremony celebrating technical achievements.",
     date: "AUG 2025",
