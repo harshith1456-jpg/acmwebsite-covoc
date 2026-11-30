@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { homeAssets } from "@/components/home/assets";
+import { SocialIcon } from "@/components/home/social-icon";
 import { CHAPTER, SOCIAL_LINKS } from "@/constants/home";
 import { NAV_LINKS } from "@/constants/navigation";
 import { BLUE_BAND } from "@/lib/glass";
@@ -13,29 +14,33 @@ const ACM_LINKS = [
   { href: "https://www.acm.org/membership/membership-options", label: "ACM membership" },
 ] as const;
 
-const linkClass = "text-[16px] text-white/80 hover:text-white";
+const linkClass = "text-sm text-white/75 transition-colors hover:text-white";
+const sectionTitleClass = "font-display text-xs font-semibold uppercase tracking-[0.14em] text-white/55";
 
 export function SiteFooter() {
   return (
     <footer data-nav-blue className={cn("relative overflow-hidden", BLUE_BAND)}>
-      <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]">
-        <div className="grid gap-12 pt-16 md:grid-cols-12 md:gap-8 lg:pt-24">
-          <div className="md:col-span-5">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-[60px]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 py-10 sm:grid-cols-12 sm:gap-x-8 sm:gap-y-10 sm:py-12 lg:gap-8 lg:py-14">
+          <div className="col-span-2 sm:col-span-12 lg:col-span-4">
             <Link href="/home" className="inline-flex items-center gap-3">
               <Image src={homeAssets.logoFooter} alt="" width={40} height={40} className="size-10" />
-              <span className="font-display font-semibold text-[22px] tracking-[-0.02em]">{CHAPTER.name}</span>
+              <span className="font-display text-xl font-semibold tracking-[-0.02em]">{CHAPTER.name}</span>
             </Link>
-            <p className="mt-5 max-w-[34ch] text-[16px] leading-[1.6] text-white/75">
+            <p className="mt-3 max-w-[38ch] text-sm leading-6 text-white/70">
               The ACM student chapter at VNRVJIET, Hyderabad. Here since {CHAPTER.founded}.
             </p>
-            <a href={`mailto:${CHAPTER.email}`} className="mt-5 inline-block text-[16px] text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+            <a
+              href={`mailto:${CHAPTER.email}`}
+              className="mt-3 inline-flex text-sm text-white/85 underline decoration-white/35 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
               {CHAPTER.email}
             </a>
           </div>
 
-          <nav aria-label="Footer" className="md:col-span-2 md:col-start-7">
-            <h2 className="font-display text-[15px] font-medium text-white/60">Explore</h2>
-            <ul className="mt-5 flex flex-col gap-3">
+          <nav aria-label="Footer" className="col-span-1 sm:col-span-4 lg:col-span-2">
+            <h2 className={sectionTitleClass}>Explore</h2>
+            <ul className="mt-4 flex flex-col gap-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className={linkClass}>
@@ -46,9 +51,9 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <div className="md:col-span-2">
-            <h2 className="font-display text-[15px] font-medium text-white/60">ACM</h2>
-            <ul className="mt-5 flex flex-col gap-3">
+          <div className="col-span-1 sm:col-span-4 lg:col-span-3">
+            <h2 className={sectionTitleClass}>ACM</h2>
+            <ul className="mt-4 flex flex-col gap-2.5">
               {ACM_LINKS.map((link) => (
                 <li key={link.label}>
                   <a href={link.href} target="_blank" rel="noreferrer" className={linkClass}>
@@ -59,12 +64,18 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="md:col-span-2">
-            <h2 className="font-display text-[15px] font-medium text-white/60">Follow</h2>
-            <ul className="mt-5 flex flex-col gap-3">
+          <div className="col-span-2 sm:col-span-4 lg:col-span-3">
+            <h2 className={sectionTitleClass}>Follow</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
               {SOCIAL_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} target="_blank" rel="noreferrer" className={linkClass}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-sm text-white/80 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
+                  >
+                    <SocialIcon name={link.label} className="size-4" />
                     {link.label}
                   </a>
                 </li>
@@ -73,7 +84,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-white/15 py-6 text-[14px] text-white/65 md:flex-row md:justify-between">
+        <div className="flex flex-col gap-2 border-t border-white/15 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} ACM Student Chapter, VNRVJIET</p>
           <p>Built by students, for students</p>
         </div>

@@ -105,9 +105,9 @@ export const FLAGSHIP_EVENTS: readonly FlagshipEvent[] = [
     kind: "National-level coding contest",
     latest: "WCC 5.0, October–November 2025",
     results: [
-      { value: "4,791", label: "registrations" },
-      { value: "133", label: "finalists" },
-      { value: "₹50,000", label: "prize pool" },
+      { value: "2400+", label: "registrations" },
+      { value: "70", label: "finalists" },
+      { value: "₹55,000", label: "prize pool" },
     ],
     url: "https://wcc6.pages.dev",
     screenshot: { src: "/home/sites/wcc-13in.jpg", width: 2016, height: 1265 },
@@ -344,7 +344,7 @@ export const MOMENTS = {
   photos: [
     { src: "/home/moments/freshers.jpg", width: 446, height: 295, alt: "Four volunteers at the ACM stall behind big blue ACM letters", caption: "Introducing ACM to freshers" },
     { src: "/home/moments/agentic-ai-workshop.jpg", width: 356, height: 327, alt: "A full lab of students at laptops during a workshop", caption: "Agentic AI workshop" },
-    { src: "/home/avatar-rahul.jpg", width: 512, height: 244, alt: "Volunteers and faculty on stage behind the ACM WCC letters", caption: "Winter Coding Contest finale" },
+    { src: "/home/avatar-rahul.jpg", width: 512, height: 244, alt: "Volunteers and faculty on stage behind the ACM WCC letters", caption: "Winter Coding Contest Round-2" },
     { src: "/home/moments/tech-spectrum.jpg", width: 415, height: 277, alt: "A student speaking into a mic to a packed hall", caption: "Tech Spectrum" },
   ],
 } as const;
