@@ -359,13 +359,18 @@ function useHeroMotion(
     const revealed = q(".hero-reveal");
 
     const reveal = (opacity: number) => {
-      gsap.set(revealed, { opacity });
+      if (revealed.length) gsap.set(revealed, { opacity });
       revealed.forEach((el) => el.classList.remove("hero-reveal"));
+    };
+
+    const restoreReveal = () => {
+      if (revealed.length) gsap.set(revealed, { clearProps: "opacity" });
+      revealed.forEach((el) => el.classList.add("hero-reveal"));
     };
 
     if (prefersReducedMotion()) {
       reveal(1);
-      return () => gsap.set(revealed, { clearProps: "opacity" });
+      return restoreReveal;
     }
 
     reveal(0);
@@ -436,7 +441,7 @@ function useHeroMotion(
     return () => {
       ctx.revert();
       turnsRef.current = null;
-      gsap.set(revealed, { clearProps: "opacity" });
+      restoreReveal();
     };
   }, [sectionRef, stageRef]);
 
