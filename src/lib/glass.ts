@@ -9,3 +9,7 @@ export const GLASS =
 
 /** A section on ACM blue: deep at the top left, brighter towards the bottom right. */
 export const BLUE_BAND = "bg-[linear-gradient(155deg,#0b4a85_0%,#1268b2_100%)] text-white";
+
+/** Frosted glass tile for cards and logo boxes sitting on top of `BLUE_BAND`. */
+export const BLUE_GLASS =
+  "rounded-[20px] border border-white/22 bg-[linear-gradient(145deg,rgb(255_255_255/0.16)_0%,rgb(143_205_242/0.10)_55%,rgb(255_255_255/0.06)_100%)] shadow-[0_18px_36px_-22px_rgb(6_24_48/0.65),inset_0_1px_0_rgb(255_255_255/0.34)] backdrop-blur-md backdrop-saturate-[1.35]";
