@@ -33,6 +33,18 @@ export const formatDate = (date: string) =>
 
 const CURRENT_YEAR_EVENTS: EventItem[] = [
   {
+    id: "tesseract",
+    title: "Tesseract",
+    description:
+      "A 1 v 1 technical knockout tournament covering programming, data structures, databases, and web technologies, complete with live bracket tracking and rapid-fire finalist rounds.",
+    date: "AUGUST 2026",
+    year: "2025–26",
+    badge: "87 Participants",
+    alignment: "left",
+    photo: { src: "/events/tesseract.jpg", alt: "Students competing in the lab with the Tesseract banner projected on screen" },
+    drawing: "bracket",
+  },
+  {
     id: "webathon-4",
     title: "Webathon 4.0",
     description:
@@ -108,12 +120,12 @@ const CURRENT_YEAR_EVENTS: EventItem[] = [
     id: "replicon",
     title: "Replicon",
     description:
-      "Prestigious alumni networking dinner and awards ceremony celebrating technical achievements.",
+      "A two-round web development challenge that tests students on core HTML & CSS styling and pixel-accurate UI replication.",
     date: "AUG 2025",
     year: "2025–26",
     badge: "250+ Attendees",
     alignment: "left",
-    photo: { src: "/events/replcon.jpg", alt: "Two winners receiving their prizes at Replcon" },
+    photo: { src: "/events/replcon.jpg", alt: "Two winners receiving their prizes at Replicon" },
     drawing: "trophy",
   },
 ];
