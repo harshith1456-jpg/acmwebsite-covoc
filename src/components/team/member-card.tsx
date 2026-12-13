@@ -18,21 +18,29 @@ const initials = (name: string) =>
 export const CARD_WIDTH =
   "basis-[calc((100%_-_1.25rem)/2)] md:basis-[calc((100%_-_4rem)/3)] xl:basis-[calc((100%_-_10rem)/6)]";
 
-/** A cut-out portrait, in full colour, standing on a blue arch with the head rising above it. */
+/** A portrait standing on a blue arch: transparent cutouts rise above it, framed photos clip inside it. */
 export function ArchPortrait({
   member,
   sizes,
   className,
 }: {
-  member: Pick<TeamMember, "name" | "photo">;
+  member: Pick<TeamMember, "name" | "photo" | "photoMode">;
   sizes: string;
   className?: string;
 }) {
+  const isFramed = member.photoMode === "framed";
+
   return (
     <div className={cn("relative aspect-[4/5]", className)}>
       <span aria-hidden className="absolute inset-x-0 bottom-0 h-[78%] rounded-t-full bg-electric" />
       {member.photo ? (
-        <Image src={member.photo} alt={member.name} fill sizes={sizes} className="object-contain object-bottom" />
+        isFramed ? (
+          <div className="absolute inset-x-0 bottom-0 h-[78%] overflow-hidden rounded-t-full bg-mist ring-1 ring-inset ring-ink/10">
+            <Image src={member.photo} alt={member.name} fill sizes={sizes} className="object-cover object-top" />
+          </div>
+        ) : (
+          <Image src={member.photo} alt={member.name} fill sizes={sizes} className="object-contain object-bottom" />
+        )
       ) : (
         <span
           aria-hidden

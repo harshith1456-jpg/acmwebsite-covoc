@@ -19,7 +19,7 @@ export function TeamGroup({
   members: readonly TeamMember[];
   className?: string;
 }) {
-  const placeholders = members.length === 0 && process.env.NODE_ENV === "development";
+  const placeholders = members.length === 0 && size > 0 && process.env.NODE_ENV === "development";
   if (members.length === 0 && !placeholders) return null;
   const count = placeholders ? size : members.length;
 

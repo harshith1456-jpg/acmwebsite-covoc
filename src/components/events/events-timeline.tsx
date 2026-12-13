@@ -5,14 +5,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { EventCard } from "@/components/events/event-card";
 import { EventDrawing } from "@/components/events/event-drawing";
 import { EventPhoto } from "@/components/events/event-photo";
-import { TIMELINE_EVENTS } from "@/components/events/events-data";
+import { EVENT_YEARS, TIMELINE_EVENTS, type EventItem } from "@/components/events/events-data";
 import { YearDropdown } from "@/components/ui/year-dropdown";
 import { gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-const EVENT_YEARS = ["All Years", "2024", "2023"] as const;
 
 /**
  * The events as a timeline down a centre line. On wide screens each event's
@@ -20,29 +18,45 @@ const EVENT_YEARS = ["All Years", "2024", "2023"] as const;
  * wipes up over the last one; the cards alternate either side, with a line
  * drawing of the event sliding in on the other.
  *
- * A year dropdown on the right side lets visitors filter by year.
+ * A year dropdown on the right side lets visitors filter by academic year.
  */
 export function EventsTimeline() {
-  const [selectedYear, setSelectedYear] = useState<string>("All Years");
+  const [selectedYear, setSelectedYear] = useState<string>(EVENT_YEARS[0]);
 
-  const events = useMemo(() => {
-    if (selectedYear === "All Years") return TIMELINE_EVENTS;
-    return TIMELINE_EVENTS.filter((e) => e.year === selectedYear);
-  }, [selectedYear]);
+  const events = useMemo(
+    () => TIMELINE_EVENTS.filter((e) => e.year === selectedYear),
+    [selectedYear],
+  );
 
+  return (
+    <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]">
+      {/* ── Year dropdown on the right side ──────────────────────────────── */}
+      <div className="mb-10 flex justify-end lg:mb-14">
+        <YearDropdown
+          years={EVENT_YEARS}
+          selectedYear={selectedYear}
+          onSelectYear={setSelectedYear}
+        />
+      </div>
+
+      {events.length === 0 ? (
+        <div className="py-20 text-center">
+          <p className="font-display text-[20px] text-ink/60">No events found for {selectedYear}.</p>
+        </div>
+      ) : (
+        <EventsTimelineTrack key={selectedYear} events={events} />
+      )}
+    </div>
+  );
+}
+
+function EventsTimelineTrack({ events }: { events: readonly EventItem[] }) {
   const count = events.length;
-
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const shown = useRef(0);
   const [active, setActive] = useState(0);
-
-  // Reset active slide whenever the year changes
-  useEffect(() => {
-    setActive(0);
-    shown.current = 0;
-  }, [selectedYear]);
 
   // Which event is in the middle of the screen, and the line filling with the scroll.
   useEffect(() => {
@@ -77,8 +91,9 @@ export function EventsTimeline() {
         );
       });
     }, root);
+    ScrollTrigger.refresh();
     return () => ctx.revert();
-  }, [selectedYear, count]);
+  }, [count]);
 
   // The pinned photo: the new one wipes up over the one before.
   useEffect(() => {
@@ -108,22 +123,7 @@ export function EventsTimeline() {
   }, [active, count]);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-[60px]">
-      {/* ── Year dropdown on the right side ──────────────────────────────── */}
-      <div className="mb-10 flex justify-end lg:mb-14">
-        <YearDropdown
-          years={EVENT_YEARS}
-          selectedYear={selectedYear}
-          onSelectYear={setSelectedYear}
-        />
-      </div>
-
-      {count === 0 ? (
-        <div className="py-20 text-center">
-          <p className="font-display text-[20px] text-ink/60">No events found for {selectedYear}.</p>
-        </div>
-      ) : (
-        <div ref={rootRef}>
+    <div ref={rootRef}>
           {/* Wide screens: cards either side of a pinned photo */}
           <div
             ref={trackRef}
@@ -212,7 +212,5 @@ export function EventsTimeline() {
             ))}
           </ol>
         </div>
-      )}
-    </div>
   );
 }

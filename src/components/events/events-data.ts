@@ -1,11 +1,12 @@
 import type { DrawingName } from "@/components/events/event-drawing";
+import { ARCHIVE_EVENTS } from "@/components/events/events-archive";
 
 export interface EventItem {
   id: string;
   title: string;
   description: string;
   date: string;
-  /** Academic / calendar year this event belongs to, e.g. "2024". */
+  /** Academic year this event belongs to, e.g. "2025–26". */
   year: string;
   badge: string;
   alignment: "left" | "right";
@@ -15,17 +16,29 @@ export interface EventItem {
   drawing: DrawingName;
 }
 
-/** Sentence case for dates stored in capitals ("SEPTEMBER 2024" → "September 2024"). */
-export const formatDate = (date: string) => date.charAt(0) + date.slice(1).toLowerCase();
+export const EVENT_YEARS = [
+  "2025–26",
+  "2024–25",
+  "2023–24",
+  "2022–23",
+  "2021–22",
+  "2020–21",
+  "2019–20",
+  "2018–19",
+] as const;
 
-export const TIMELINE_EVENTS: EventItem[] = [
+/** Sentence case for all-caps dates ("FEBRUARY 2026" → "February 2026"), preserving mixed-case dates. */
+export const formatDate = (date: string) =>
+  date === date.toUpperCase() ? date.charAt(0) + date.slice(1).toLowerCase() : date;
+
+const CURRENT_YEAR_EVENTS: EventItem[] = [
   {
     id: "webathon-4",
     title: "Webathon 4.0",
     description:
       "Flagship 24–hour hackathon pushing the boundaries of modern web development and distributed systems.",
     date: "FEBRUARY 2026",
-    year: "2026",
+    year: "2025–26",
     badge: "500+ Participants",
     alignment: "left",
     photo: { src: "/events/webathon-5.jpg", alt: "Students gathered around a phone at Webathon 4.0" },
@@ -37,7 +50,7 @@ export const TIMELINE_EVENTS: EventItem[] = [
     description:
       "The event featured mystery-based SQL challenges, to test logical thinking and database problem-solving abilities",
     date: "MARCH 2026",
-    year: "2026",
+    year: "2025–26",
     badge: "150+ Participants",
     alignment: "right",
     photo: { src: "/events/query-quest.jpg", alt: "Students at lab computers during Query Quest" },
@@ -49,7 +62,7 @@ export const TIMELINE_EVENTS: EventItem[] = [
     description:
       "Expert-led session exploring LLMs, diffusion models, and the ethical landscape of AI development.",
     date: "JANUARY 2026",
-    year: "2026",
+    year: "2025–26",
     badge: "300+ Participants",
     alignment: "left",
     photo: { src: "/events/ai-continuum.jpg", alt: "A speaker with a mic talking to the room at AI Continuum" },
@@ -61,7 +74,7 @@ export const TIMELINE_EVENTS: EventItem[] = [
     description:
       "Interactive introductory technology session exploring web development, cybersecurity, and Data Science through live demonstrations and engaging quizzes.",
     date: "DECEMBER 2025",
-    year: "2025",
+    year: "2025–26",
     badge: "200+ Participants",
     alignment: "right",
     photo: { src: "/events/protocol-zero-stage.jpg", alt: "The auditorium stage with Protocol Zero on the screens" },
@@ -73,7 +86,7 @@ export const TIMELINE_EVENTS: EventItem[] = [
     description:
       "A 1 v 1 intensive coding competition that tests logical thinking, problem-solving, and algorithmic skills in a time-bound environment.",
     date: "NOVEMBER 2025",
-    year: "2025",
+    year: "2025–26",
     badge: "400+ Participants",
     alignment: "left",
     photo: { src: "/events/tech-tournament.jpg", alt: "Organisers and faculty together in the lab at Tech Tournament" },
@@ -85,7 +98,7 @@ export const TIMELINE_EVENTS: EventItem[] = [
     description:
       "A national competitive programming showdown , challenging student teams across india in dsa and algorithmic problem-solving.",
     date: "24th October, 2025 & 1st November, 2025",
-    year: "2025",
+    year: "2025–26",
     badge: "80+ Contributors",
     alignment: "right",
     photo: { src: "/events/winter-coding-contest-5.jpg", alt: "Winners holding certificates on stage at Winter Coding Contest 5.0" },
@@ -97,10 +110,12 @@ export const TIMELINE_EVENTS: EventItem[] = [
     description:
       "Prestigious alumni networking dinner and awards ceremony celebrating technical achievements.",
     date: "AUG 2025",
-    year: "2025",
+    year: "2025–26",
     badge: "250+ Attendees",
     alignment: "left",
     photo: { src: "/events/replcon.jpg", alt: "Two winners receiving their prizes at Replcon" },
     drawing: "trophy",
   },
 ];
+
+export const TIMELINE_EVENTS: EventItem[] = [...CURRENT_YEAR_EVENTS, ...ARCHIVE_EVENTS];

@@ -13,12 +13,19 @@
  * To add a new year, copy the newest one, change "year" and the people, and
  * put it first in TEAMS.
  */
+import { ARCHIVE_TEAMS } from "@/constants/team-archive";
+
 export type TeamMember = {
   name: string;
   /** e.g. "Chairperson", "Technical Head" */
   role: string;
   /** e.g. "/team/vedasi.png" */
   photo?: string;
+  /**
+   * "cutout" (default): transparent-background PNG standing in front of the arch.
+   * "framed": regular portrait photo clipped inside the arch silhouette.
+   */
+  photoMode?: "cutout" | "framed";
   linkedin?: string;
 };
 
@@ -137,7 +144,7 @@ const TEAM_2025_26: TeamData = {
 };
 
 /** Every year's team, newest first. The first is shown when the page opens. */
-export const TEAMS: readonly TeamData[] = [TEAM_2025_26];
+export const TEAMS: readonly TeamData[] = [TEAM_2025_26, ...ARCHIVE_TEAMS];
 
 /** This year's team. */
 export const TEAM = TEAMS[0];

@@ -60,8 +60,8 @@ export function VolunteersTable({ groups }: { groups?: readonly VolunteerGroup[]
         {team ? `Showing the ${rows.length} volunteers in the ${team} team` : `Showing all ${rows.length} volunteers`}
       </p>
       <ul className="mt-6 grid border-t border-ink/12 md:grid-cols-2 md:gap-x-10 xl:grid-cols-3">
-        {rows.map((row) => (
-          <li key={row.name} className="flex min-w-0 flex-col gap-1 border-b border-ink/8 py-4">
+        {rows.map((row, index) => (
+          <li key={`${row.team}-${row.name}-${index}`} className="flex min-w-0 flex-col gap-1 border-b border-ink/8 py-4">
             <div className="flex items-baseline justify-between gap-4">
               {row.linkedin ? (
                 <a

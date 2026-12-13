@@ -340,7 +340,7 @@ export const PARTNERS_COPY = {
 
 export const MOMENTS = {
   heading: ["Never a", "quiet week"],
-  body: "Workshops on agentic AI and machine learning, speaker sessions, Tech Spectrum talks and a proper welcome for every new batch.",
+  // body: "on ageWorkshops ntic AI and machine learning, speaker sessions, Tech Spectrum talks and a proper welcome for every new batch.",
   photos: [
     { src: "/home/moments/freshers.jpg", width: 446, height: 295, alt: "Four volunteers at the ACM stall behind big blue ACM letters", caption: "Introducing ACM to freshers" },
     { src: "/home/moments/agentic-ai-workshop.jpg", width: 356, height: 327, alt: "A full lab of students at laptops during a workshop", caption: "Agentic AI workshop" },
